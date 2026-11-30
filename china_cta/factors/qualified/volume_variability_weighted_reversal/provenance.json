@@ -1,0 +1,41 @@
+{
+  "original_factor_name": "mined_57002a2d5f10",
+  "archived_source_path": "output/rerun_20261116/split_2016_2021_2022_2024_2025_2026/search/candidates.json",
+  "expression_tree": {
+    "op": "mul",
+    "args": [
+      {
+        "op": "feature",
+        "name": "return_1"
+      },
+      {
+        "op": "std",
+        "args": [
+          {
+            "op": "std",
+            "args": [
+              {
+                "op": "feature",
+                "name": "volume_change"
+              }
+            ],
+            "window": 20
+          }
+        ],
+        "window": 5
+      }
+    ]
+  },
+  "fitted": {
+    "scale": 0.0007038049575569826,
+    "direction": -1
+  },
+  "refitted": false,
+  "parity": {
+    "name": "volume_variability_weighted_reversal",
+    "overlap": 71023,
+    "old_rows": 78630,
+    "max_signal_error": 0.0,
+    "correlation": 1.0
+  }
+}

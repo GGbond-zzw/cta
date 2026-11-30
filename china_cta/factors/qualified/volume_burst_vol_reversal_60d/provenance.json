@@ -1,0 +1,48 @@
+{
+  "original_factor_name": "mined_8eb423cac50b",
+  "archived_source_path": "output/open_execution_20261110/mining/search_20261111/candidates.json",
+  "expression_tree": {
+    "op": "mean",
+    "args": [
+      {
+        "op": "corr",
+        "args": [
+          {
+            "op": "delta",
+            "args": [
+              {
+                "op": "feature",
+                "name": "volume_surprise_20"
+              }
+            ],
+            "window": 20
+          },
+          {
+            "op": "mean",
+            "args": [
+              {
+                "op": "feature",
+                "name": "volatility_ratio"
+              }
+            ],
+            "window": 60
+          }
+        ],
+        "window": 20
+      }
+    ],
+    "window": 60
+  },
+  "fitted": {
+    "scale": 0.3029101622490162,
+    "direction": -1
+  },
+  "refitted": false,
+  "parity": {
+    "name": "volume_burst_vol_reversal_60d",
+    "overlap": 70191,
+    "old_rows": 78630,
+    "max_signal_error": 0.0,
+    "correlation": 1.0
+  }
+}

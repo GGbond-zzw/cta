@@ -147,6 +147,10 @@ def test_build_all_returns_every_available_factor_on_synthetic_panel() -> None:
         "universe": universe,
     }
 
+    # This fixture represents aggregate product liquidity, not dominant volume.
+    inputs['mining_panel'] = panel.copy()
+    inputs['mining_panel'].attrs.update(liquidity_scope='all_real_contracts_aggregated',
+                                      adjust_type='pre', adjust_method='prev_close_ratio')
     factors, unavailable = build_all(inputs)
     assert set(factors) == set(AVAILABLE_FACTORS)
     assert set(unavailable) == set(UNAVAILABLE_FACTORS)
