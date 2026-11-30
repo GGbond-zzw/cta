@@ -14,6 +14,10 @@ from china_cta.data.rqdata_adapter import (
 )
 
 
+# Restored upstream fetch batching constant from commit 039d6bb,
+# scripts/research/basis_momentum_test.py:34. No trading semantics changed.
+BAR_QUERY_CHUNK_SIZE = 50
+
 UNIVERSE_COLUMNS: Final[tuple[str, ...]] = (
     "trading_date",
     "instrument",
