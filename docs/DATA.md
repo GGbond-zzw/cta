@@ -48,3 +48,10 @@
 1. `continuous_prices` 与 `contract_snapshots` 的主力合约收盘价在重叠日应完全一致；
 2. 新旧两版输入的**日收益**应逐位一致（价格水平可能因复权基准不同而变化，收益不应变化）；
 3. `open/close` 比值分位应落在 0.95–1.05 区间，异常值说明复权或对齐有问题。
+
+
+## 原挖掘公式动态信号（2026-11-30）
+
+四个原静态信号包已恢复为冻结公式计算，输入文件新增 mining_panel.parquet，统一 load_inputs 自动读取。必须使用全部真实月份合约聚合量额持仓，不允许直接使用主力量额代替。使用 `scripts/25_build_mining_panel.py --prices <官方比例前复权连续价> --master <最新完整Future元数据JSON> --bundle <本机bundle> --output <输入目录/mining_panel.parquet>` 构建。输出要求新路径，核验后再替换旧输入；行情续期时必须同步刷新元数据及bundle，保留至少2015年起预热历史。
+
+原候选表达式及拟合参数在 config/recovered_mining_candidates.json，共同历史信号回放误差在 config/recovered_signal_parity.json。回放只覆盖本机原聚合面板与信号包共有的日期和品种，并非全部78630行已验证。旧信号文件只作为历史核对。十个可运行因子之外，reg35_transformer仍依赖未随仓库提供的模型权重，此次不重训、不替换。

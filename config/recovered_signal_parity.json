@@ -1,0 +1,30 @@
+[
+  {
+    "name": "inverse_oi_turnover_surprise_ratio",
+    "overlap": 71411,
+    "old_rows": 78630,
+    "max_signal_error": 0.0,
+    "correlation": 1.0
+  },
+  {
+    "name": "turnover_surprise_channel_ratio",
+    "overlap": 71291,
+    "old_rows": 78630,
+    "max_signal_error": 0.0,
+    "correlation": 1.0
+  },
+  {
+    "name": "volume_burst_vol_reversal_60d",
+    "overlap": 70191,
+    "old_rows": 78630,
+    "max_signal_error": 0.0,
+    "correlation": 1.0
+  },
+  {
+    "name": "volume_variability_weighted_reversal",
+    "overlap": 71023,
+    "old_rows": 78630,
+    "max_signal_error": 0.0,
+    "correlation": 1.0
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "0.3029101622490162": {
+    "source": "output\\open_execution_20261110\\mining\\search_20261111\\candidates.json",
+    "name": "mined_8eb423cac50b",
+    "expression": {
+      "op": "mean",
+      "args": [
+        {
+          "op": "corr",
+          "args": [
+            {
+              "op": "delta",
+              "args": [
+                {
+                  "op": "feature",
+                  "name": "volume_surprise_20"
+                }
+              ],
+              "window": 20
+            },
+            {
+              "op": "mean",
+              "args": [
+                {
+                  "op": "feature",
+                  "name": "volatility_ratio"
+                }
+              ],
+              "window": 60
+            }
+          ],
+          "window": 20
+        }
+      ],
+      "window": 60
+    },
+    "fitted": {
+      "scale": 0.3029101622490162,
+      "direction": -1
+    }
+  },
+  "3.13168742823665": {
+    "source": "output\\rerun_20261116\\split_2016_2021_2022_2024_2025_2026\\search\\candidates.json",
+    "name": "mined_cbe804196d96",
+    "expression": {
+      "op": "div",
+      "args": [
+        {
+          "op": "feature",
+          "name": "oi_surprise_20"
+        },
+        {
+          "op": "mean",
+          "args": [
+            {
+              "op": "feature",
+              "name": "turnover_surprise_20"
+            }
+          ],
+          "window": 10
+        }
+      ]
+    },
+    "fitted": {
+      "scale": 3.13168742823665,
+      "direction": -1
+    }
+  },
+  "4.414286511620197": {
+    "source": "output\\rerun_20261116\\split_2016_2021_2022_2024_2025_2026\\search\\candidates.json",
+    "name": "mined_f0dd19ea2ff1",
+    "expression": {
+      "op": "div",
+      "args": [
+        {
+          "op": "feature",
+          "name": "turnover_surprise_20"
+        },
+        {
+          "op": "feature",
+          "name": "channel_position_20"
+        }
+      ]
+    },
+    "fitted": {
+      "scale": 4.414286511620197,
+      "direction": 1
+    }
+  },
+  "0.0007038049575569826": {
+    "source": "output\\rerun_20261116\\split_2016_2021_2022_2024_2025_2026\\search\\candidates.json",
+    "name": "mined_57002a2d5f10",
+    "expression": {
+      "op": "mul",
+      "args": [
+        {
+          "op": "feature",
+          "name": "return_1"
+        },
+        {
+          "op": "std",
+          "args": [
+            {
+              "op": "std",
+              "args": [
+                {
+                  "op": "feature",
+                  "name": "volume_change"
+                }
+              ],
+              "window": 20
+            }
+          ],
+          "window": 5
+        }
+      ]
+    },
+    "fitted": {
+      "scale": 0.0007038049575569826,
+      "direction": -1
+    }
+  }
+}

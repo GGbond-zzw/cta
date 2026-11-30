@@ -5,9 +5,28 @@
   "scale": 4.414286511620197,
   "SURPRISE_WINDOW": 20,
   "CHANNEL_WINDOW": 20,
-  "parameter_source": "mining run; signal carried to keep the reported book reproducible",
-  "signal_source": "shipped with the package (see README)",
-  "signal_file": "signals.parquet",
-  "signal_rows": 78630,
-  "signal_sha256": "a343248ee34c8f6ef2a2e3dd61edf2e8ec295d8a5353f37ed9ecd20bce0715a3"
+  "parameter_source": "recovered frozen original mining record; no refit",
+  "signal_source": "formula_from_current_mining_panel",
+  "expression_tree": {
+    "op": "div",
+    "args": [
+      {
+        "op": "feature",
+        "name": "turnover_surprise_20"
+      },
+      {
+        "op": "feature",
+        "name": "channel_position_20"
+      }
+    ]
+  },
+  "original_factor_name": "mined_f0dd19ea2ff1",
+  "original_candidate_source": "provenance.json",
+  "input_scope": "all_real_contracts_aggregated",
+  "historical_signal_reference": {
+    "signal_file": "signals.parquet",
+    "signal_rows": 78630,
+    "signal_sha256": "a343248ee34c8f6ef2a2e3dd61edf2e8ec295d8a5353f37ed9ecd20bce0715a3",
+    "runtime_used": false
+  }
 }

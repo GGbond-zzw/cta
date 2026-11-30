@@ -70,6 +70,9 @@ def load_inputs(input_dir: Path = TUNING_INPUT_DIR) -> dict[str, pd.DataFrame]:
     if missing:
         raise FileNotFoundError("Missing tuning inputs: " + ", ".join(missing))
     inputs = {key: pd.read_parquet(path) for key, path in paths.items()}
+    mining_panel = input_dir / 'mining_panel.parquet'
+    if mining_panel.is_file():
+        inputs['mining_panel'] = pd.read_parquet(mining_panel)
     inputs["continuous_prices"].attrs.update(
         {
             "usage": "signal_research_only",

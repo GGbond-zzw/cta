@@ -58,6 +58,9 @@ python scripts/00_doctor.py     # 先看这台机器能跑哪些阶段
 export RQDATAC_CONF="tcp://用户:密码@rqdatad-pro.ricequant.com:16011"
 
 python scripts/10_fetch_research_inputs.py --start 2016-01-01 --refresh
+python scripts/25_build_mining_panel.py --prices data/research_inputs/cta_alpha22/continuous_prices.parquet \
+    --master <完整米筐Future元数据.json> --bundle <本机bundle目录> \
+    --output data/research_inputs/cta_alpha22/mining_panel.parquet
 python scripts/70_native_backtest.py --package-factors qualified \
     --start 2016-01-04 --end 2026-09-04 --out-dir results/final_book
 
@@ -89,7 +92,7 @@ python scripts/70_native_backtest.py --package-factors qualified
 | `our_close_carry_smooth5` | 新因子 | 近月与主力的收盘价 carry，5 日平滑、±5% 死区 |
 | `our_reg35_transformer`（待启用） | 新因子 | 正则 Transformer，需要 PyTorch 与三个 `.pt` 权重，本仓库未附二进制权重 |
 
-每个因子包自带 `factor.py` / `parameters.json` / `README.md`；由表达式搜索产出的 5 个包把成品信号放在同目录的 `signals.parquet`，`parameters.json` 记录它的 sha256 与行数。对使用者来说，它们与手写因子没有任何区别。
+每个因子包自带 `factor.py` / `parameters.json` / `README.md`。四个原信号包因子现按冻结公式动态计算，另附 `provenance.json` 记录原始表达式和验证来源。`signals.parquet` 仅作历史参考，运行不依赖它；新增行情需同步更新全部真实合约聚合的 `mining_panel.parquet`，见 [数据更新方法](docs/DATA.md)。
 
 ## 三个口径层级
 

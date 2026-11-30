@@ -7,9 +7,47 @@
   "CORRELATION_WINDOW": 20,
   "DELTA_WINDOW": 20,
   "VOLATILITY_WINDOW": 60,
-  "parameter_source": "mining run; signal carried to keep the reported book reproducible",
-  "signal_source": "shipped with the package (see README)",
-  "signal_file": "signals.parquet",
-  "signal_rows": 78630,
-  "signal_sha256": "c2655e828b9c6304f7d396503d8bdb6713033a3907439ac88650c20fbe6051ad"
+  "parameter_source": "recovered frozen original mining record; no refit",
+  "signal_source": "formula_from_current_mining_panel",
+  "expression_tree": {
+    "op": "mean",
+    "args": [
+      {
+        "op": "corr",
+        "args": [
+          {
+            "op": "delta",
+            "args": [
+              {
+                "op": "feature",
+                "name": "volume_surprise_20"
+              }
+            ],
+            "window": 20
+          },
+          {
+            "op": "mean",
+            "args": [
+              {
+                "op": "feature",
+                "name": "volatility_ratio"
+              }
+            ],
+            "window": 60
+          }
+        ],
+        "window": 20
+      }
+    ],
+    "window": 60
+  },
+  "original_factor_name": "mined_8eb423cac50b",
+  "original_candidate_source": "provenance.json",
+  "input_scope": "all_real_contracts_aggregated",
+  "historical_signal_reference": {
+    "signal_file": "signals.parquet",
+    "signal_rows": 78630,
+    "signal_sha256": "c2655e828b9c6304f7d396503d8bdb6713033a3907439ac88650c20fbe6051ad",
+    "runtime_used": false
+  }
 }
