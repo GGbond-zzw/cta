@@ -1,0 +1,9 @@
+{
+  "name": "cta_relative_carry",
+  "parameters": {
+    "v": 20,
+    "smooth_com": 180,
+    "min_days": 15,
+    "scale": 7.9324383102322455
+  }
+}

@@ -1,2 +1,3 @@
-"""volume_burst_vol_reversal_60d as a stand-alone qualified factor package."""
-from .factor import *
+from .factor import FACTOR_NAME, PARAMETERS, build
+
+__all__ = ["FACTOR_NAME", "PARAMETERS", "build"]

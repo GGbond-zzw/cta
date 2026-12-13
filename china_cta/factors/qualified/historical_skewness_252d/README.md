@@ -1,9 +1,11 @@
-# historical_skewness
+# 历史偏度
 
-入口：`china_cta.factors.qualified.historical_skewness.build(inputs)`，返回标准五列因子表
-（`trading_date/instrument/factor_name/raw_factor/signal`）。
+策略 ID 为 historical_skewness_252d，权重 1/7。
 
-- 信号时点：`trading_date` 收盘后可得，最早在下一交易日开盘执行（项目统一口径）。
-- 参数来源：本地 300 次贝叶斯调优结果（`results/tuning/qualified4_300/historical_skewness_252d/best_params.json`）
-- 参数取值：见 `parameters.json`。
-- 说明：实现沿用项目原有模块，只换了目录结构。
+逐品种计算连续收盘价简单收益的 336 日无偏样本偏度，取负值。
+
+除以 signal_scale 并截断至 [−1,1]。
+
+[计算入口](factor.py) · [完整参数](parameters.json)
+
+调用 build(inputs) 即可使用包内报告参数。统一输入由 china_cta.research.seven.prepare_inputs 准备。

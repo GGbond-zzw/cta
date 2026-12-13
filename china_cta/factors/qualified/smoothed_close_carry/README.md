@@ -1,9 +1,11 @@
-# smoothed_close_carry
+# 平滑收盘 Carry
 
-入口：`china_cta.factors.qualified.smoothed_close_carry.build(inputs)`，返回标准五列因子表
-（`trading_date/instrument/factor_name/raw_factor/signal`）。
+策略 ID 为 our_close_carry_smooth5，权重 1/7。
 
-- 信号时点：`trading_date` 收盘后可得，最早在下一交易日开盘执行（项目统一口径）。
-- 参数来源：round-two spec defaults (smoothing 5, scale 0.05, deadband 0.05)
-- 参数取值：见 `parameters.json`。
-- 说明：移植自远端 `850772a` 的同名因子包，实现未改动。
+按到期日和合约代码选取比当日主力更早到期的首个存续合约。计算 (近月收盘价 / 主力收盘价 − 1) × 365 / 到期日间隔，取 5 日均值。缩放后绝对值小于 0.05 的信号置零。
+
+除以 signal_scale 并截断至 [−1,1]。
+
+[计算入口](factor.py) · [完整参数](parameters.json)
+
+调用 build(inputs) 即可使用包内报告参数。统一输入由 china_cta.research.seven.prepare_inputs 准备。

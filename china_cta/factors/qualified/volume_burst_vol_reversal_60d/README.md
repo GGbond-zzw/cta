@@ -1,26 +1,11 @@
-# volume_burst_vol_reversal_60d
+# 成交量爆发波动反转
 
-## 公式和固定参数
+策略 ID 为 volume_burst_vol_reversal_60d，权重 1/7。
 
-`mean_60(corr_20(delta_20(volume_surprise_20), mean_60(volatility_ratio)))，方向 −1`
+按真实合约聚合成交量。A 为当日成交量除以前 20 日均量减 1，B 为简单收益 20 日与 60 日标准差之比。取 A 的 30 日差与 B 的 55 日均值的 15 日滚动相关系数，再取 55 日均值并反向。
 
-- 方向：`-1`；尺度：`0.3029101622490162`。
-- 权威计算定义：`parameters.json` 中的 `expression_tree`，不解析说明字符串。
-- `raw_factor = direction × evaluate(expression_tree)`；`signal = clip(raw_factor / scale, -1, 1)`。
-- 不重新拟合方向、尺度或窗口。原始记录和历史一致性核验见 `provenance.json`。
+除以 signal_scale 并截断至 [−1,1]。
 
-## 输入与更新
+[计算入口](factor.py) · [完整参数](parameters.json)
 
-`build(inputs)` 接收 `mining_panel` 和 `universe`，返回项目统一五列因子表。
-价格为米筐 `pre + prev_close_ratio` 的连续 OHLC；量、额、持仓必须汇总全部当时存续真实月份合约，不能使用主力合约数据替代。
-`mining_panel.attrs` 必须声明 `liquidity_scope=all_real_contracts_aggregated`、`adjust_type=pre`、`adjust_method=prev_close_ratio`。
-
-量额变化为5期变化；surprise以此前20期均值为分母（先shift(1)）；标准差使用ddof=1。
-所有算子要求完整窗口，不前填；近零除数（绝对值不大于1e-8）返回缺失。
-请加载足够预热历史，不能只输入新的一天。新增行情后重新构建聚合面板，统一输入加载器会自动读取 `mining_panel.parquet`。
-
-## 历史包
-
-`signals.parquet` 仅保留作历史参考，运行时不读取、不拼接，也不作为缺失输入的回退。
-旧文件的行数和SHA256放在 `parameters.json.historical_signal_reference`；共同历史核验不是对全部日期/品种的承诺。
-构建命令及完整数据协议见 `docs/DATA.md`。
+调用 build(inputs) 即可使用包内报告参数。统一输入由 china_cta.research.seven.prepare_inputs 准备。

@@ -1,46 +1,19 @@
-# 流水线
+# 七因子计算与验证
 
-所有阶段都是独立脚本，按编号顺序执行。每一步只读取上一步的产物，不做隐式状态传递。
+基准为 frozen7_marginal_2013_2026_20261207 中的 equal_weight7 账户。独立账户来自 frozen10_full_2013_2026_20261207_aligned，诊断来自 frozen7_diagnosis_20261207。参数保留完整精度，因子 ID 里的数字是历史名称。
 
-| 阶段 | 脚本 | 作用 | 输入 → 产物 |
-| --- | --- | --- | --- |
-| 00 | `00_doctor.py` | 环境自检：路径、依赖、数据、bundle，列出本机可跑的阶段 | 无 → 终端报告 |
-| 10 | `10_fetch_research_inputs.py` | 从 RQData 取六个研究输入 | RQData → `data/research_inputs/cta_alpha22/` |
-| 11 | `11_setup_linux_env.sh` | 在 WSL2 里建虚拟环境并装依赖 | 无 → `.venv-linux/` |
-| 12 | `12_add_open_from_bundle.py` | 用本地 bundle 给连续价格补 `open` 列（备用路线） | bundle + 已有输入 → 就地更新 |
-| 15 | `15_select_liquid_universe.py` | 每月流动性筛选，产出固定 30 品种池（口径见 `docs/LIQUIDITY_UNIVERSE.md`） | 快照行情 → `results/liquidity_monthly_*/` |
-| 20 | `20_rebuild_inputs_from_bundle.py` | 完全用 bundle 重建六个输入（无 RQData 时） | bundle → 新输入目录 |
-| 30 | `30_tune_factors.py` | 单进程 Optuna 调优（默认 300 trials，`signal_scale` 参与） | 输入 → `results/tuning/<run>/` |
-| 31 | `31_tune_factors_by_process.py` | 每因子一个进程的并行调优 | 输入 → `results/tuning/<run>/` |
-| 32 | `32_verify_tuning_outputs.py` | 校验调优产物完整性（trial 数、参数、约束） | 调优目录 → 报告 |
-| 40 | `40_correlation_report.py` | 因子日收益与信号截面相关性 | 输入 + 调优目录或因子包 → CSV/图 |
-| 50 | `50_backtest_portfolio.py` | 研究层等权组合回测（连续敞口、1bp） | 输入 + 参数 → `results/<run>/` |
-| 60 | `60_render_run_chart.py` | 画某次 run 的净值对比图 | `results/<run>/` → PNG |
-| 70 | `70_native_backtest.py` | 原生账户结果层（整数手、保证金、滑点、手续费） | 输入 + bundle + 因子包 → `results/<run>/` |
+| 因子 | 报告参数与计算 |
+|---|---|
+| 历史偏度 | 336 日收益偏度反向 |
+| 截面动量 | 回看 234 日，跳过 56 日，在当期可交易池内排序 |
+| 平滑收盘 Carry | 主力与更近到期合约的收盘价计算年化价差，平滑 5 日，信号死区 0.05 |
+| 成交量爆发波动反转 | 成交量异常变化 30 日、波动率均值 55 日、相关 15 日、平滑 55 日，负方向 |
+| 相对 Carry | 剩余期限大于 15 日，20 日波动率，指数平滑 com 180，减去当日截面中位数 |
+| 波动率归一化 Carry | 剩余期限大于 30 日，15 日波动率 |
+| 趋势加速度 | 快慢指数均线 32 和 128 日，26 日价格变化标准差归一化，取 8 日差 |
 
-## 阶段 70 的常用参数
+每条腿资金预算 1/7，先净合并再成交。初始资金 5,000 万元，保证金预算为实时权益的 50%，滑点 1 跳，成交量上限 25%，收盘价结算。2012 年开始风险预热，60 日事前波动率至少需要 40 个观测，平滑 15 日，杠杆上限 10。按预热账户 250 日实现波动率修正，修正系数上限 2。20% 为目标波动率。
 
-| 参数 | 默认 | 含义 |
-| --- | --- | --- |
-| `--package-factors` | `none` | `all`／`qualified`／`none`／逗号列表：从仓库内因子包构建 |
-| `--factors` | 四个手写因子 | 从调优目录读取参数的手写因子 |
-| `--capital` | 5000 万 | 初始资金 |
-| `--margin-budget` | 0.50 | 保证金预算占**实时权益**比例 |
-| `--slippage-ticks` | 1.0 | 成交价滑点（跳数） |
-| `--volume-percent` | 0.25 | 单笔成交量占上一交易日成交量上限 |
-| `--vol-target` | 0.20 | 目标年化波动（用在校准上） |
-| `--calibration` | `rolling` | `rolling`（250 日慢速反馈）或 `one-shot`（一次性） |
-| `--books` | `all` | 是否为每个 sleeve 单独跑一个子账户 |
+回放时重新计算七条公式。测试比较全期与逐年指标，并核对信号、杠杆、每日账户、持仓和成交指纹。指纹按原行序计算，浮点数保留九位小数，忽略重新分配的 exec_id 和 order_id。期末权益为 5,335,732,401.609 元。
 
-## 参数来源
-
-- 四个手写因子：`results/tuning/qualified4_300/<因子>/best_params.json`（300 次贝叶斯调优的最优点），已固化到各包的 `parameters.json`
-- 五个表达式因子：`crowded_trend_reversal_60d` 由包内公式现算；其余四个把成品信号 `signals.parquet` 放在各自包内（表达式、方向与尺度见 `parameters.json`）
-- `our_close_carry_smooth5`：固定参数（5 日平滑、scale 0.05、死区 0.05）
-
-## 验收标准
-
-1. `pytest tests` 全绿（离线可跑，缺可选依赖时会 skip）
-2. `70` 的 `attribution_reconciliation.csv` 残差应接近 0（当前实现约 1e-5 元量级）
-3. `daily_risk.csv` 的 `margin_over_equity` 中位数应在 20%~30%，且不应长期顶在 50%
-4. 同一输入、同一参数重复运行，`daily_equity.csv` 应逐位一致
+本次从行情重跑了七因子组合。另用原七个单因子和组合账本验证归因。没有重新执行全部七个独立账户和七个剔除账户，也没有重做报告里的加速度替代实验或重新生成 Word。

@@ -1,0 +1,9 @@
+{
+  "name": "cta_acceleration",
+  "parameters": {
+    "f": 32,
+    "k": 8,
+    "v": 26,
+    "scale": 4.892188628021788
+  }
+}

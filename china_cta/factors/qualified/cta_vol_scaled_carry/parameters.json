@@ -1,0 +1,8 @@
+{
+  "name": "cta_vol_scaled_carry",
+  "parameters": {
+    "v": 15,
+    "min_days": 30,
+    "scale": 2.7244934458834176
+  }
+}

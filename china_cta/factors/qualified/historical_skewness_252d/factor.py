@@ -1,4 +1,4 @@
-"""Absolute historical return skewness factor (qualified sleeve)."""
+"""Negative historical return skewness factor (qualified sleeve)."""
 
 from __future__ import annotations
 
@@ -51,11 +51,12 @@ def compute_historical_skewness_factor(
     )
     return result
 
-PARAMETERS: Final[dict] = {
-    "lookback": 441,
-    "signal_scale": 0.9999802791509596,
-}
+import json
+from pathlib import Path
 
+SETTINGS = json.loads(Path(__file__).with_name("parameters.json").read_text(encoding="utf-8"))
+FACTOR_NAME = SETTINGS["name"]
+PARAMETERS = SETTINGS["parameters"]
 
 def _finalize(table: pd.DataFrame, name: str) -> pd.DataFrame:
     """Stamp the canonical factor name so every package emits its own key."""

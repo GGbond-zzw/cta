@@ -1,59 +1,14 @@
-# Python environments and caches
-.venv/
-.conda/
-.conda-env/
-env/
-conda-meta/
-__pycache__/
-*.py[cod]
-.ipynb_checkpoints/
-.pytest_cache/
-.pytest_temp/
-.pytest_temp*/
-/.vscode/
-
-# Local market data, RQAlpha bundles/results, and environment backups
 /data/
 /results/
-/output/
-/migration_backups/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
 *.parquet
-!china_cta/factors/qualified/*/signals.parquet
-*.feather
-*.arrow
 *.h5
+*.pk
 *.pkl
-
-# Local configuration and credentials
-.env
-.env.*
-!.env.example
-local.yaml
-local.yml
-config/local*.yaml
-config/local*.yml
-config/*.local.yaml
-config/*.local.yml
-config/*.local.json
-config/*.local.toml
-credentials*.yaml
-credentials*.yml
-secrets*.yaml
-secrets*.yml
-.rqdata/
-.rqalpha-plus/
-
-# 已生成的旧版教学成品仅在本机保留；后续正式手册放在 docs/ 管理。
-/CTA_Alpha_Research_Framework_使用教学_backtest-v1.0.1.pdf
-/CTA_三因子Demo端到端报告_backtest-v1.0.1.pdf
-
-# Linux / WSL helper environments
-.venv-linux/
-
-# pytest scratch directories kept by --basetemp
-.pytest_tmp/
-.pytest_tmp_*/
-
-# editor / patch backups
-*.bak
-config/local.json
+*.log
+.env*
+config/local*
+.vscode/

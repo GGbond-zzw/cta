@@ -1,0 +1,18 @@
+{
+  "report_sha256": "9e945b2a12fc7f8c895b1c49ac7c7a0e5b0974730a7c514ccd9217fd7a32c746",
+  "account": "equal_weight7",
+  "source_protocol_sha256": "8f92f6918b6c57016667fa9f5066ff787523eb8e8b32d7bcb3dffd9446a7b7e7",
+  "baseline_commit": "d79aaa69a8d18265d8d3b8d524ad019144c92116",
+  "report_date": "2026-12-09",
+  "verified_rows": {
+    "signals": 682290,
+    "leverage": 3590,
+    "daily": 3348,
+    "positions": 95340,
+    "trades": 100838
+  },
+  "excluded_execution_ids": [
+    "exec_id",
+    "order_id"
+  ]
+}

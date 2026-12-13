@@ -8,7 +8,13 @@ import pandas as pd
 
 from china_cta.factors.schema import make_factor_table
 
-FACTOR_NAME = 'our_close_carry_smooth5'
+import json
+from pathlib import Path
+
+SETTINGS = json.loads(Path(__file__).with_name("parameters.json").read_text(encoding="utf-8"))
+FACTOR_NAME = SETTINGS["name"]
+PARAMETERS = SETTINGS["parameters"]
+
 
 
 def _dates(frame: pd.DataFrame, columns: tuple[str, ...]) -> pd.DataFrame:
@@ -89,27 +95,15 @@ def calculate_close_carry(contract_snapshots: pd.DataFrame, dominant_map: pd.Dat
     return pairs.pivot(index='trading_date', columns='product', values='raw_carry').reindex(index=cal, columns=symbols)
 
 
-def compute_smoothed_close_carry_factor(contract_snapshots: pd.DataFrame,
-        dominant_map: pd.DataFrame, universe: pd.DataFrame, *, smoothing_sessions: int = 5,
-        signal_scale: float = .05, deadband: float = .05) -> pd.DataFrame:
-    """C=365*(nearClose/mainClose-1)/expiryGap; signal=clip(mean5(C)/.05)."""
-    if isinstance(smoothing_sessions, bool) or not isinstance(smoothing_sessions, int) or smoothing_sessions < 1:
-        raise ValueError('smoothing_sessions must be a positive integer')
-    if not np.isfinite(deadband) or not 0 <= deadband < 1:
-        raise ValueError('deadband must be in [0,1)')
-    raw = calculate_close_carry(contract_snapshots, dominant_map, universe)
-    smooth = raw.rolling(smoothing_sessions, min_periods=smoothing_sessions).mean()
-    # Preserve the historical own-sleeve row membership: unavailable raw values
-    # are omitted, not zero-filled or counted as active peer sleeve exposures.
-    long = smooth.rename_axis(index='trading_date', columns='instrument').stack().rename('raw_factor').reset_index()
-    result = make_factor_table(long, universe, factor_name=FACTOR_NAME, signal_scale=signal_scale)
-    result['signal'] = result.signal.where(result.signal.abs().ge(deadband), 0.)
-    result.attrs.update(definition='mean5(365*(near_close/main_close-1)/calendar_expiry_gap)',
-        price_field='close', smoothing_sessions=smoothing_sessions, deadband=deadband,
-        missing_policy='no price fill;full official-session window;unavailable rows omitted')
-    return result
+
+from china_cta.factors.panel_features import to_long
 
 
-def build(inputs: Mapping[str, pd.DataFrame]) -> pd.DataFrame:
-    return compute_smoothed_close_carry_factor(inputs['contract_snapshots'],
-        inputs['dominant_map'], inputs['universe'])
+def build(inputs, params=None):
+    q = {**PARAMETERS, **(params or {})}
+    carry = calculate_close_carry(inputs["contract_snapshots"], inputs["dominant_map"], inputs["universe"])
+    raw = carry.rolling(q["smoothing_sessions"]).mean()
+    table = make_factor_table(to_long(raw, factor_name=FACTOR_NAME), inputs["universe"],
+                              factor_name=FACTOR_NAME, signal_scale=q["signal_scale"])
+    table["signal"] = table.signal.where(table.signal.abs().ge(0.05), 0.0)
+    return table

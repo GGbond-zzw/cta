@@ -1,0 +1,7 @@
+{
+  "daily.parquet": "78845628ca7d9380a59a0385030ca79e5499469ecdf03aaba422a5890f2ff30e",
+  "leverage.parquet": "89614f88a0c335d2551075147d824d6d503f49cecbba190e8d12b3273b88b460",
+  "positions.parquet": "b339cfb30f35ade576ec827409c163254bcc3c506b666739173639caf25df5e4",
+  "trades.parquet": "1cfec6cd0681c7831f0411e8dbab61bddd29ba2b980ea7362e75035c4969821e",
+  "signals.parquet": "9ea7119ae8d51fd8d98b35251a7fefe99b1416d75346aa8f90931aeb96cc16bb"
+}

@@ -1,9 +1,11 @@
-# xsmom_252_21
+# 截面动量
 
-入口：`china_cta.factors.qualified.xsmom_252_21.build(inputs)`，返回标准五列因子表
-（`trading_date/instrument/factor_name/raw_factor/signal`）。
+策略 ID 为 xsmom_252_21，权重 1/7。
 
-- 信号时点：`trading_date` 收盘后可得，最早在下一交易日开盘执行（项目统一口径）。
-- 参数来源：本地 300 次贝叶斯调优结果（`results/tuning/qualified4_300/xsmom_252_21/best_params.json`）
-- 参数取值：见 `parameters.json`。
-- 说明：实现沿用项目原有模块，只换了目录结构。
+使用 P(t−56) / P(t−234) − 1，要求区间价格完整。当日可交易品种中取平均秩，将秩映射到 [−1,1]。
+
+除以 signal_scale 并截断至 [−1,1]。
+
+[计算入口](factor.py) · [完整参数](parameters.json)
+
+调用 build(inputs) 即可使用包内报告参数。统一输入由 china_cta.research.seven.prepare_inputs 准备。

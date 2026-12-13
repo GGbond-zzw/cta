@@ -247,3 +247,34 @@ def total_open_interest(
         .rename(columns={"underlying_symbol": "instrument"})
     )
     return totals
+
+
+def scaled_carry(inputs, params):
+    """Annual near/far carry divided by annualized log-return volatility."""
+    from .cta_curve import calculate_curve_metrics
+    close = inputs["close"]
+    curve = calculate_curve_metrics(
+        inputs["contract_snapshots"], min_days_to_maturity=params["min_days"]
+    )
+    carry = curve.pivot(index="trading_date", columns="instrument", values="carry_ann")
+    returns = np.log(close / close.shift(1))
+    volatility = returns.rolling(params["v"]).std() * np.sqrt(252)
+    return carry.reindex_like(close) / volatility.where(volatility.ne(0))
+
+
+def mapped_signal(raw, eligible, name, scale):
+    """Fit the amplitude only on past eligible cross sections."""
+    if scale <= 0:
+        raise ValueError("scale must be positive")
+    raw = raw.astype(float).replace([np.inf, -np.inf], np.nan)
+    level = raw.where(eligible).abs().mean(axis=1).shift(1)
+    base = level.rolling(252, min_periods=60).mean().fillna(
+        level.expanding(min_periods=20).mean()
+    )
+    signal = raw.div((scale * base).where(base.gt(0)), axis=0).clip(-1, 1)
+    table = signal.where(eligible).stack().rename("signal").reset_index()
+    table.columns = ["trading_date", "instrument", "signal"]
+    table["factor_name"] = name
+    values = raw.stack().rename("raw_factor").reset_index()
+    values.columns = ["trading_date", "instrument", "raw_factor"]
+    return table.merge(values, on=["trading_date", "instrument"], how="left", validate="one_to_one")

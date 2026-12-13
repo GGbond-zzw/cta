@@ -1,4 +1,4 @@
-"""Cross-sectional 12-1 momentum (qualified)."""
+"""Cross-sectional momentum (qualified)."""
 
 from __future__ import annotations
 
@@ -10,15 +10,13 @@ from china_cta.factors.cta_common import cross_sectional_table
 from china_cta.factors.cta_momentum_base import calculate_time_series_momentum
 
 
-FACTOR_NAME = "xsmom_252_21"
-SIGNAL_SCALE = 1.0
 
-PARAMETERS: Final[dict] = {
-    "lookback": 246,
-    "skip": 53,
-    "signal_scale": 0.6397851035292096,
-}
+import json
+from pathlib import Path
 
+SETTINGS = json.loads(Path(__file__).with_name("parameters.json").read_text(encoding="utf-8"))
+FACTOR_NAME = SETTINGS["name"]
+PARAMETERS = SETTINGS["parameters"]
 
 def _finalize(table: pd.DataFrame, name: str) -> pd.DataFrame:
     """Stamp the canonical factor name so every package emits its own key."""

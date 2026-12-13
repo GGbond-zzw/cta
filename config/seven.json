@@ -1,0 +1,57 @@
+{
+  "start": "2013-01-01",
+  "end": "2026-10-21",
+  "members": {
+    "historical_skewness_252d": {
+      "lookback": 336,
+      "signal_scale": 2.6757318388407483
+    },
+    "xsmom_252_21": {
+      "lookback": 234,
+      "skip": 56,
+      "signal_scale": 0.8599918650060997
+    },
+    "our_close_carry_smooth5": {
+      "smoothing_sessions": 5,
+      "signal_scale": 0.05447380145060814
+    },
+    "volume_burst_vol_reversal_60d": {
+      "smoothing_window": 55,
+      "correlation_window": 15,
+      "delta_window": 30,
+      "volatility_mean_window": 55,
+      "signal_scale": 2.40152669668355
+    },
+    "cta_relative_carry": {
+      "v": 20,
+      "smooth_com": 180,
+      "min_days": 15,
+      "scale": 7.9324383102322455
+    },
+    "cta_vol_scaled_carry": {
+      "v": 15,
+      "min_days": 30,
+      "scale": 2.7244934458834176
+    },
+    "cta_acceleration": {
+      "f": 32,
+      "k": 8,
+      "v": 26,
+      "scale": 4.892188628021788
+    }
+  },
+  "weights": {
+    "historical_skewness_252d": 0.14285714285714285,
+    "xsmom_252_21": 0.14285714285714285,
+    "our_close_carry_smooth5": 0.14285714285714285,
+    "volume_burst_vol_reversal_60d": 0.14285714285714285,
+    "cta_relative_carry": 0.14285714285714285,
+    "cta_vol_scaled_carry": 0.14285714285714285,
+    "cta_acceleration": 0.14285714285714285
+  },
+  "target": 0.2,
+  "parameters_sha256": "419a91b8f30602f17c1bf7ca8367734dd46e004d5686d91ab3ee2880be0fb852",
+  "optimization": false,
+  "baseline": "New7 equal weight1/7 and recomputed causal20pct risk path",
+  "ablation": "7 native fixed-new-baseline-risk leave-one-out accounts, retained weights1/7, removed1/7 cash"
+}
