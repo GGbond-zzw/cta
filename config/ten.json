@@ -1,0 +1,107 @@
+{
+  "members": {
+    "historical_skewness_252d": {
+      "lookback": 336,
+      "signal_scale": 2.6757318388407483
+    },
+    "xsmom_252_21": {
+      "lookback": 234,
+      "skip": 56,
+      "signal_scale": 0.8599918650060997
+    },
+    "our_close_carry_smooth5": {
+      "smoothing_sessions": 5,
+      "signal_scale": 0.05447380145060814
+    },
+    "volume_burst_vol_reversal_60d": {
+      "smoothing_window": 55,
+      "correlation_window": 15,
+      "delta_window": 30,
+      "volatility_mean_window": 55,
+      "signal_scale": 2.40152669668355
+    },
+    "cta_relative_carry": {
+      "v": 20,
+      "smooth_com": 180,
+      "min_days": 15,
+      "scale": 7.9324383102322455
+    },
+    "cta_vol_scaled_carry": {
+      "v": 15,
+      "min_days": 30,
+      "scale": 2.7244934458834176
+    },
+    "cta_acceleration": {
+      "f": 32,
+      "k": 8,
+      "v": 26,
+      "scale": 4.892188628021788
+    },
+    "acc_price": {
+      "f": 32,
+      "k": 8,
+      "v": 26,
+      "scale": 6.1047755701791075
+    },
+    "acc_vol": {
+      "f": 32,
+      "k": 32,
+      "v": 70,
+      "scale": 7.496733132456153
+    },
+    "liquidation_conflict_factor": {
+      "price_window": 10,
+      "vol_window": 40,
+      "event_life": 3,
+      "shock_z": 2.03329960573743,
+      "price_scale": 0.8690370658956621,
+      "scale": 1.233674440506751,
+      "volume_window": 10,
+      "volume_scale": 1.1589705978132532,
+      "oi_window": 1,
+      "oi_normalization": 120,
+      "oi_scale": 1.0091724526965886
+    }
+  },
+  "weights": {
+    "acc_price": 0.1,
+    "acc_vol": 0.1,
+    "cta_acceleration": 0.1,
+    "cta_relative_carry": 0.1,
+    "cta_vol_scaled_carry": 0.1,
+    "historical_skewness_252d": 0.1,
+    "liquidation_conflict_factor": 0.1,
+    "our_close_carry_smooth5": 0.1,
+    "volume_burst_vol_reversal_60d": 0.1,
+    "xsmom_252_21": 0.1
+  },
+  "parameters": {
+    "price_window": 10,
+    "vol_window": 40,
+    "event_life": 3,
+    "shock_z": 2.03329960573743,
+    "price_scale": 0.8690370658956621,
+    "scale": 1.233674440506751,
+    "volume_window": 10,
+    "volume_scale": 1.1589705978132532,
+    "oi_window": 1,
+    "oi_normalization": 120,
+    "oi_scale": 1.0091724526965886
+  },
+  "relative_carry_freshness": {
+    "mode": "current_session_required",
+    "scope": "all eligible products, not a symbol allowlist",
+    "parameters": {
+      "v": 20,
+      "smooth_com": 180,
+      "min_days": 15,
+      "scale": 7.9324383102322455
+    },
+    "cash_slots": "retain eligible allocation slots when current curve or volatility is invalid",
+    "history": "retain EWM state; exclude invalid current inputs before median and current strength statistics",
+    "account_status": "vol10 completed at10pct target"
+  },
+  "risk_model": "Unchanged constant-correlation estimate,60-session history,15-session leverage smoothing;250-session account calibration uses the same target.",
+  "target_volatility": 0.1,
+  "slot_policy": "all_factors_eligible_zero_missing_invalid_reserved"
+}

@@ -1,0 +1,18 @@
+{
+  "source": "results\\current10_formal_client_report\\衍生品量化投资策略报告_商品期货十因子等权CTA策略_10%波动目标.docx",
+  "source_sha256": "8efa13dc7a425d221b2bb1635a635068fbc8e1c3d6f336d4364ace1f7d3d6b69",
+  "output_sha256": "23e3df4c32ab902332d23bcb6074f527383765dcf9b665478867dd1ee5cc5e10",
+  "changed_package_parts": [
+    "word/media/image1.png",
+    "word/media/image2.png",
+    "word/media/image3.png"
+  ],
+  "colors": {
+    "strategy": "#1764AB",
+    "benchmark": "#E68422"
+  },
+  "nav_source_sha256": "dc31ed84f4c8b5c93482fcdbf0165b3ec7fa2ab0e34b2316eca33ff423f1af49",
+  "annual_source_sha256": "decea70ccbe178fcc1d8614d8a99b58f647f087318bfeb1f5858cf4fcfcd88b2",
+  "backtest_rerun": false,
+  "text_and_layout_xml_unchanged": true
+}

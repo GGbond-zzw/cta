@@ -12,6 +12,7 @@ def build(inputs, params=None):
     q = {**PARAMETERS, **(params or {})}
     eligible = inputs["eligible"]
     raw = scaled_carry(inputs, q)
-    raw = raw.ewm(com=q["smooth_com"], adjust=True, min_periods=60).mean()
+    current = raw.notna()
+    raw = raw.ewm(com=q["smooth_com"], adjust=True, min_periods=60).mean().where(current)
     raw = raw.sub(raw.where(eligible).median(axis=1), axis=0)
     return mapped_signal(raw, eligible, FACTOR_NAME, q["scale"])

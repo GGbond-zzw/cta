@@ -1,0 +1,14 @@
+{
+  "year": 2026,
+  "first_date": "2026-01-05",
+  "last_date": "2026-10-21",
+  "complete_year": false,
+  "initial_capital": 50000000.0,
+  "ending_equity": 61986600.2798,
+  "net_pnl": 11986600.279799998,
+  "return_pct": 23.973200559599995,
+  "volatility_pct": 12.968965244933637,
+  "sharpe": 2.251602292974144,
+  "max_drawdown_pct": 4.838608189759275,
+  "commission": 246004.72017
+}

@@ -1,0 +1,14 @@
+{
+  "year": 2022,
+  "first_date": "2022-01-04",
+  "last_date": "2022-12-30",
+  "complete_year": true,
+  "initial_capital": 50000000.0,
+  "ending_equity": 56677756.8719,
+  "net_pnl": 6677756.8719,
+  "return_pct": 13.355513743799996,
+  "volatility_pct": 9.050966054561226,
+  "sharpe": 1.4876949338180914,
+  "max_drawdown_pct": 5.517683281799524,
+  "commission": 174318.1281
+}

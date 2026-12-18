@@ -1,0 +1,24 @@
+{
+  "version": "ten-vol10-v2.1",
+  "protocol": "config/ten.json",
+  "signals": "results/signals/portfolio_signals.parquet",
+  "account": "results/account",
+  "training_start": "2013-01-01",
+  "training_end": "2023-12-31",
+  "test_start": "2024-01-01",
+  "evaluation_end": "2026-10-21",
+  "target_volatility": 0.1,
+  "relative_carry_freshness": {
+    "mode": "current_session_required",
+    "scope": "all eligible products, not a symbol allowlist",
+    "parameters": {
+      "v": 20,
+      "smooth_com": 180,
+      "min_days": 15,
+      "scale": 7.9324383102322455
+    },
+    "cash_slots": "retain eligible allocation slots when current curve or volatility is invalid",
+    "history": "retain EWM state; exclude invalid current inputs before median and current strength statistics",
+    "account_status": "vol10 completed at10pct target"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "year": 2020,
+  "first_date": "2020-01-02",
+  "last_date": "2020-12-31",
+  "complete_year": true,
+  "initial_capital": 50000000.0,
+  "ending_equity": 80818475.1617,
+  "net_pnl": 30818475.161699995,
+  "return_pct": 61.6369503234,
+  "volatility_pct": 12.481069228770744,
+  "sharpe": 4.055611751219803,
+  "max_drawdown_pct": 5.226180798749979,
+  "commission": 324489.83823952096
+}

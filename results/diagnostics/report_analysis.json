@@ -1,0 +1,350 @@
+{
+  "daily_win_rate_all": 0.5391278375149343,
+  "positive_days": 1805,
+  "negative_days": 1543,
+  "zero_days": 0,
+  "average_up": 0.005425394906904505,
+  "average_down": -0.0044962034274062465,
+  "daily_payoff": 1.2066613520719383,
+  "worst_day": "2025-06-24",
+  "worst_return": -0.03764597084914878,
+  "best_day": "2020-03-09",
+  "best_return": 0.04877002669735875,
+  "fill_records": 602341,
+  "traded_lots": 1176431,
+  "commission": 4736054.752760616,
+  "trade_days": 3348,
+  "mean_daily_turnover": 0.30234138944790745,
+  "unfinished_records": 393,
+  "unfinished_dates": 325,
+  "unfinished_products": {
+    "ZN": 37,
+    "SC": 26,
+    "NI": 24,
+    "CU": 23,
+    "AL": 21,
+    "TA": 17,
+    "Y": 16,
+    "M": 12,
+    "L": 12,
+    "FU": 11,
+    "SN": 10,
+    "BU": 10,
+    "P": 10,
+    "PP": 10,
+    "EB": 10,
+    "RB": 10,
+    "NR": 8,
+    "CF": 8,
+    "MA": 8,
+    "AG": 8,
+    "SS": 7,
+    "OI": 7,
+    "LH": 7,
+    "SR": 7,
+    "PG": 6,
+    "V": 5,
+    "I": 5,
+    "AU": 5,
+    "JM": 4,
+    "RU": 4,
+    "C": 4,
+    "SP": 4,
+    "LC": 4,
+    "EG": 4,
+    "J": 4,
+    "RM": 4,
+    "SI": 3,
+    "HC": 3,
+    "JD": 3,
+    "ZC": 2,
+    "FG": 2,
+    "A": 2,
+    "WS": 2,
+    "SF": 1,
+    "AP": 1,
+    "AO": 1,
+    "SM": 1
+  },
+  "episodes": [
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "drawdown": -0.1022093138459127,
+      "recovery": "2020-03-10",
+      "underwater_sessions": 157,
+      "attribution": [
+        {
+          "product": "NI",
+          "contribution": -0.018881380341521245,
+          "cash_pnl": -1094908.0
+        },
+        {
+          "product": "P",
+          "contribution": -0.014082033528513229,
+          "cash_pnl": -818715.0
+        },
+        {
+          "product": "TA",
+          "contribution": -0.012549107525350755,
+          "cash_pnl": -730278.0
+        },
+        {
+          "product": "Y",
+          "contribution": -0.010910281865531866,
+          "cash_pnl": -632615.0
+        },
+        {
+          "product": "RU",
+          "contribution": -0.009020587641060807,
+          "cash_pnl": -518775.88749999995
+        },
+        {
+          "product": "CF",
+          "contribution": -0.008183448390325379,
+          "cash_pnl": -471669.36363631673
+        },
+        {
+          "product": "JM",
+          "contribution": -0.0076804576326954714,
+          "cash_pnl": -447329.50371366594
+        }
+      ],
+      "total_cash_pnl": -5896486.086800002,
+      "contribution_residual": -6.987466161234579e-14,
+      "fall_sessions": 122,
+      "calendar_days": 238
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "drawdown": -0.09464141360508171,
+      "recovery": "2023-07-13",
+      "underwater_sessions": 108,
+      "attribution": [
+        {
+          "product": "SA",
+          "contribution": -0.02974874297386958,
+          "cash_pnl": -1510931.5224000001
+        },
+        {
+          "product": "FU",
+          "contribution": -0.01436820788643417,
+          "cash_pnl": -729757.8332999999
+        },
+        {
+          "product": "NI",
+          "contribution": -0.011603835054191389,
+          "cash_pnl": -589356.0
+        },
+        {
+          "product": "I",
+          "contribution": -0.011156680226073133,
+          "cash_pnl": -566645.1135000001
+        },
+        {
+          "product": "M",
+          "contribution": -0.007263304619353642,
+          "cash_pnl": -368901.5
+        },
+        {
+          "product": "SC",
+          "contribution": -0.006001997227345953,
+          "cash_pnl": -304839.99999999994
+        },
+        {
+          "product": "J",
+          "contribution": -0.005257020579723677,
+          "cash_pnl": -267002.8147
+        }
+      ],
+      "total_cash_pnl": -4806814.703599997,
+      "contribution_residual": 4.579669976578771e-16,
+      "fall_sessions": 75,
+      "calendar_days": 160
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "drawdown": -0.09396392352719851,
+      "recovery": "2015-06-30",
+      "underwater_sessions": 183,
+      "attribution": [
+        {
+          "product": "RU",
+          "contribution": -0.021947217515156957,
+          "cash_pnl": -1495568.0
+        },
+        {
+          "product": "L",
+          "contribution": -0.020503819393879668,
+          "cash_pnl": -1374076.0
+        },
+        {
+          "product": "CU",
+          "contribution": -0.014073289533487406,
+          "cash_pnl": -805414.5477499999
+        },
+        {
+          "product": "TA",
+          "contribution": -0.0134278719594486,
+          "cash_pnl": -944215.0
+        },
+        {
+          "product": "J",
+          "contribution": -0.01137144346253182,
+          "cash_pnl": -798343.3971
+        },
+        {
+          "product": "SR",
+          "contribution": -0.0075605328999781675,
+          "cash_pnl": -561831.0
+        },
+        {
+          "product": "AG",
+          "contribution": -0.00686685277531066,
+          "cash_pnl": -451011.03877500014
+        }
+      ],
+      "total_cash_pnl": -6094750.074399993,
+      "contribution_residual": -2.5153490401663703e-13,
+      "fall_sessions": 83,
+      "calendar_days": 278
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "drawdown": -0.08554034095818819,
+      "recovery": "2019-03-01",
+      "underwater_sessions": 83,
+      "attribution": [
+        {
+          "product": "RB",
+          "contribution": -0.01878863565136655,
+          "cash_pnl": -1108194.866
+        },
+        {
+          "product": "HC",
+          "contribution": -0.015863021312957786,
+          "cash_pnl": -931878.8909999998
+        },
+        {
+          "product": "TA",
+          "contribution": -0.013794376131283466,
+          "cash_pnl": -813813.4545454702
+        },
+        {
+          "product": "MA",
+          "contribution": -0.013260965628363819,
+          "cash_pnl": -786758.2727272664
+        },
+        {
+          "product": "M",
+          "contribution": -0.012943401439888697,
+          "cash_pnl": -769188.5
+        },
+        {
+          "product": "J",
+          "contribution": -0.011244814543536368,
+          "cash_pnl": -656225.42395188
+        },
+        {
+          "product": "JM",
+          "contribution": -0.006250943200879607,
+          "cash_pnl": -356098.56192638096
+        }
+      ],
+      "total_cash_pnl": -4977624.904200003,
+      "contribution_residual": 9.531542222163125e-13,
+      "fall_sessions": 46,
+      "calendar_days": 126
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "drawdown": -0.08329529339403785,
+      "recovery": "2022-03-01",
+      "underwater_sessions": 90,
+      "attribution": [
+        {
+          "product": "ZC",
+          "contribution": -0.030977562334294752,
+          "cash_pnl": -1887860.0
+        },
+        {
+          "product": "JM",
+          "contribution": -0.02146572855877773,
+          "cash_pnl": -1308182.028
+        },
+        {
+          "product": "J",
+          "contribution": -0.00935634159404276,
+          "cash_pnl": -570201.8400000001
+        },
+        {
+          "product": "HC",
+          "contribution": -0.007664474212557817,
+          "cash_pnl": -467094.67100000003
+        },
+        {
+          "product": "FU",
+          "contribution": -0.006006149986867488,
+          "cash_pnl": -366031.7164999999
+        },
+        {
+          "product": "V",
+          "contribution": -0.003932095703523595,
+          "cash_pnl": -239633.0
+        },
+        {
+          "product": "RB",
+          "contribution": -0.003792032936091518,
+          "cash_pnl": -231097.18
+        }
+      ],
+      "total_cash_pnl": -5076250.057699993,
+      "contribution_residual": -8.208572710444173e-13,
+      "fall_sessions": 20,
+      "calendar_days": 134
+    }
+  ],
+  "ledger_reconciliation_max": 0.00010000565089285374,
+  "sources": [
+    {
+      "path": "config\\latest_strategy.json",
+      "sha256": "021dd5f3e7fb91715b69735ff47e2e98fe677f1bac287e907b2dfebb03b88e34"
+    },
+    {
+      "path": "results\\vol10\\configured_protocol.json",
+      "sha256": "42dbb377c652268ca63d6c97d51d1ba2ea27894169ccb7947b40bea75c428522"
+    },
+    {
+      "path": "results\\vol10\\account\\complete.json",
+      "sha256": "61e9b527bb1dbe1f129a791f4c432d97b57d757ea500a3c7565343ee90c823bc"
+    },
+    {
+      "path": "results\\vol10\\benchmark_comparison_validated\\metrics.json",
+      "sha256": "c9cef195da10fdff793299c6a714894937f459a7f3f709dd9410c971134a81ff"
+    },
+    {
+      "path": "results\\vol10\\benchmark_comparison_validated\\annual_metrics.json",
+      "sha256": "decea70ccbe178fcc1d8614d8a99b58f647f087318bfeb1f5858cf4fcfcd88b2"
+    },
+    {
+      "path": "results\\vol10\\final_validation.json",
+      "sha256": "17ce5b2cc493e85db105227f2b91c87e700cb9e7e99511b16526391d50752e0b"
+    },
+    {
+      "path": "results\\vol10\\special_settlement_fills.csv",
+      "sha256": "61d689b09498dcbbae19d5b83f865e8e6d53f2d55fe5c8f31017b882956f2ba1"
+    },
+    {
+      "path": "research\\candidate_factor_screen\\frozen7_marginal_2013_2026_20261207\\protocol.json",
+      "sha256": "8f92f6918b6c57016667fa9f5066ff787523eb8e8b32d7bcb3dffd9446a7b7e7"
+    },
+    {
+      "path": "research\\candidate_factor_screen\\acc_split150_20261208\\frozen_selection.json",
+      "sha256": "2408e51a1a5cabe7b3f6031a4e56ac1e3cbd4b44ce1f4bf20efb2bf274867f03"
+    }
+  ]
+}

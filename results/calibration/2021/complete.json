@@ -1,0 +1,14 @@
+{
+  "year": 2021,
+  "first_date": "2021-01-04",
+  "last_date": "2021-12-31",
+  "complete_year": true,
+  "initial_capital": 50000000.0,
+  "ending_equity": 57338152.7936,
+  "net_pnl": 7338152.7936,
+  "return_pct": 14.676305587200012,
+  "volatility_pct": 11.760155012429927,
+  "sharpe": 1.2663866458065094,
+  "max_drawdown_pct": 10.098412114331667,
+  "commission": 337767.206362842
+}

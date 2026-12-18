@@ -1,52 +1,44 @@
-# 商品期货七因子等权 CTA
+# V2.1 · 商品期货十因子等权 CTA · 10% 目标波动率
 
-复现 2026 年 12 月 9 日《商品期货七因子策略报告》正文规范与简明附录版的连续账户。2013-01-04 至 2026-10-21 共 3,348 个交易日。全期属于回顾性研究，2024 年后的历史数据也已查看。
+[彩色策略报告](docs/衍生品量化投资策略报告_商品期货十因子等权CTA策略_10%25波动目标_彩色图表版.docx) · [因子公式与参数](china_cta/factors/qualified/README.md) · [完整回测](results/) · [南华对照](results/benchmark/validated/) · [复算输入](docs/DATA.md)
 
-| 年化收益 | 年化波动 | 夏普 | 最大回撤 | 日均名义换手 |
-|---:|---:|---:|---:|---:|
-| 42.12% | 21.20% | 1.7652 | 23.91% | 53.18% |
+2013-01-04 至 2026-10-21，共 3,348 个交易日。2013—2023 年单轮开发，2024 年起为已见测试期。每年以 5,000 万元重置，累计净损益 161,011,610.25 元。时间加权指标剔除年度现金流。
 
-## [七个独立因子包](china_cta/factors/qualified/README.md)
+|区间|年化收益|年化波动|零利率夏普|最大回撤|
+|---|---:|---:|---:|---:|
+|全周期|23.26%|10.70%|2.01|10.22%|
+|2024 年起|18.36%|11.36%|1.54|7.16%|
 
-| 因子 | 策略 ID | 公式 | 参数 |
-|---|---|---|---|
-| [历史偏度](china_cta/factors/qualified/historical_skewness_252d/README.md) | historical_skewness_252d | [factor.py](china_cta/factors/qualified/historical_skewness_252d/factor.py) | [parameters.json](china_cta/factors/qualified/historical_skewness_252d/parameters.json) |
-| [截面动量](china_cta/factors/qualified/xsmom_252_21/README.md) | xsmom_252_21 | [factor.py](china_cta/factors/qualified/xsmom_252_21/factor.py) | [parameters.json](china_cta/factors/qualified/xsmom_252_21/parameters.json) |
-| [平滑收盘 Carry](china_cta/factors/qualified/smoothed_close_carry/README.md) | our_close_carry_smooth5 | [factor.py](china_cta/factors/qualified/smoothed_close_carry/factor.py) | [parameters.json](china_cta/factors/qualified/smoothed_close_carry/parameters.json) |
-| [成交量爆发波动反转](china_cta/factors/qualified/volume_burst_vol_reversal_60d/README.md) | volume_burst_vol_reversal_60d | [factor.py](china_cta/factors/qualified/volume_burst_vol_reversal_60d/factor.py) | [parameters.json](china_cta/factors/qualified/volume_burst_vol_reversal_60d/parameters.json) |
-| [相对 Carry](china_cta/factors/qualified/cta_relative_carry/README.md) | cta_relative_carry | [factor.py](china_cta/factors/qualified/cta_relative_carry/factor.py) | [parameters.json](china_cta/factors/qualified/cta_relative_carry/parameters.json) |
-| [波动率归一化 Carry](china_cta/factors/qualified/cta_vol_scaled_carry/README.md) | cta_vol_scaled_carry | [factor.py](china_cta/factors/qualified/cta_vol_scaled_carry/factor.py) | [parameters.json](china_cta/factors/qualified/cta_vol_scaled_carry/parameters.json) |
-| [趋势加速度](china_cta/factors/qualified/cta_acceleration/README.md) | cta_acceleration | [factor.py](china_cta/factors/qualified/cta_acceleration/factor.py) | [parameters.json](china_cta/factors/qualified/cta_acceleration/parameters.json) |
+![策略与南华](docs/charts/nav.png)
+![全周期回撤](docs/charts/drawdown.png)
+![年度收益](docs/charts/annual.png)
 
-每个包都提供 build(inputs)、公式文件、报告参数和说明。平滑收盘 Carry 沿用旧仓库的 smoothed_close_carry 目录名。程序逐项核对包内参数与组合配置，发现差异会停止。
+## 核对报告数据
 
-## 复现
+使用 Python 3.11，在仓库根目录运行。历史结果检查不需要登录米筐。
 
-在仓库根目录使用 Python 3.11 独立环境。先按[数据说明](docs/DATA.md)准备米筐研究快照和 RQAlpha bundle。代码包不含授权行情，单独克隆无法直接重放。
-
-```powershell
+~~~text
 python -m pip install -e ".[test]"
-python scripts/70_native_backtest.py --inputs ../seven_factor_private --bundle ../china-cta/data/rqalpha_bundle_futures_smoke/bundle
+python scripts/80_diagnosis.py
 python -m pytest tests -q
-```
+~~~
 
-默认写入 `results/replay`。每次指定尚不存在的输出目录，避免覆盖历史结果。完整分析可复用同一入口。
+[运行流程](docs/PIPELINE.md) · [版本说明](RELEASE_NOTES.md) · [文件指纹](manifest/SHA256SUMS.txt)
 
-```powershell
-python scripts/70_native_backtest.py --singles --ablation --out-dir results/full
-python scripts/80_diagnosis.py --run results/full
-$env:SEVEN_OUTPUT = "results/full"
-python -m pytest tests -q
-```
+## 交付目录
 
-完整命令使用与上方相同的默认数据位置。其他机器请显式指定 `--inputs` 和 `--bundle`，归因脚本也接受 `--inputs`。`--singles` 运行七个独立原始敞口账户，`--ablation` 逐个剔除因子并保持其余权重与基准杠杆不变。独立账户盈亏不能简单相加。
+[策略设计](docs/STRATEGY.md) · [因子公式与参数](docs/FACTORS.md) · [交易规则](docs/BACKTEST.md) · [数据处理](docs/DATA.md) · [运行说明](docs/PIPELINE.md)
 
-## 项目结构
+| 路径 | 用途 |
+|---|---|
+| china_cta/portfolio | 现金槽位、权重与净敞口 |
+| china_cta/risk | 波动率估计和杠杆修正 |
+| results/signals | 正式组合信号、槽位状态 |
+| results/calibration | 2012 年起的预热及校准、最终杠杆 |
+| results/account | 日账本、成交、持仓、年度统计、特殊成交 |
+| results/annual_accounts | 2013—2026 年逐年撮合与风险明细 |
+| results/benchmark | initial 初版和 validated 核验版 |
+| results/diagnostics | 逐合约损益、过期曲线和方向诊断 |
+| results/validation | 协议快照、校验记录及来源信息 |
 
-- `config/seven.json` 保存参数、权重、日期和风险目标。
-- `china_cta/factors/` 保存公共计算、因子构建和表达式树。`china_cta/research/seven.py` 准备公共输入并调用七个独立包。
-- `china_cta/data/` 处理年度品种池与合约数据。`china_cta/formal_backtest/` 实现原生账户。
-- `scripts/` 提供回测与归因入口。`tests/` 保存原报告数值基准及序列指纹。
-- [计算口径与验证范围](docs/PIPELINE.md)说明如何比对结果。
-
-历史参数搜索、候选筛选、强化学习和 Word 排版不在本版范围内。
+原始回测产物保留历史来源路径以便核验，查找新位置请用 [路径对应表](manifest/result_paths.json)。正式版本入口使用 config/latest_strategy.json。不要将私有输入目录提交到仓库。

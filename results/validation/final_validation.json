@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "target_volatility": 0.1,
+  "both_risk_layers_recomputed_and_verified": true,
+  "unchanged_risk_and_execution_engine_hashes": true,
+  "annual_reset_cash_flows_excluded": true,
+  "year_end_flat_years": 13,
+  "partial2026_retained": true,
+  "annual_ledger_audits": [
+    {
+      "year": 2013,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 33887,
+      "special_filled_slices": 1
+    },
+    {
+      "year": 2014,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 34259,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2015,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 46406,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2016,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 53187,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2017,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 43240,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2018,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 48465,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2019,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 47488,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2020,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 47690,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2021,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 35150,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2022,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 28905,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2023,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 45568,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2024,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 49564,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2025,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 51873,
+      "special_filled_slices": 0
+    },
+    {
+      "year": 2026,
+      "ledger_matches": true,
+      "minute_position_matches": true,
+      "capacity_violations": 0,
+      "filled_slices": 36158,
+      "special_filled_slices": 0
+    }
+  ],
+  "uncompleted_contract_days": 393,
+  "tests_passed": 101
+}

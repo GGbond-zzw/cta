@@ -1,0 +1,14 @@
+{
+  "year": 2017,
+  "first_date": "2017-01-03",
+  "last_date": "2017-12-29",
+  "complete_year": true,
+  "initial_capital": 50000000.0,
+  "ending_equity": 60433855.5071,
+  "net_pnl": 10433855.507100001,
+  "return_pct": 20.867711014199998,
+  "volatility_pct": 8.936309059149343,
+  "sharpe": 2.235702849814986,
+  "max_drawdown_pct": 3.1912093269214847,
+  "commission": 266954.4929182064
+}

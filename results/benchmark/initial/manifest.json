@@ -1,0 +1,61 @@
+{
+  "task_name": "单轮10因子目标波动率10%全周期绩效与南华指数完整对比",
+  "created_utc": "2026-12-18T07:21:58.537278+00:00",
+  "account": "results\\vol10\\account",
+  "account_sha256": "825858f694f9467d99d4a2f30fb3b5e2fdd724178efea5bfa809e9958404374d",
+  "benchmark_config": "config\\benchmark.json",
+  "benchmark_source_sha256": "132ad8fb2891fd0cee358744dfdda9d077c9b01b8a7c4efb1ffa04ef30d74a23",
+  "benchmark_rows": 5481,
+  "benchmark_start": "2004-06-01",
+  "benchmark_end": "2026-12-14",
+  "comparison_start": "2013-01-04",
+  "comparison_end": "2026-10-21",
+  "prior_close_date": "2012-12-31",
+  "first_day_included": true,
+  "missing_dates": 0,
+  "extra_dates": 0,
+  "skipped_excel_rows": [
+    {
+      "excel_row": 5483,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "excel_row": 5484,
+      "values": [
+        "数据来源：Wind",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "source_sheet": "file",
+  "source_range": "A2:K5482",
+  "account_reused_without_refit": true,
+  "strategy_parameters_changed": false,
+  "annualization": 252,
+  "risk_free_rate": 0,
+  "annual_reset": true,
+  "strategy_label": "单轮10因子目标波动率10%",
+  "source_code_sha256": "4ee356b39fa077eaba9fd0f90b927bcce1fcb51a59ea6a4000e1291e113eb2d2",
+  "comparison": "Strategy is a native long/short account after costs with a20% volatility target. Benchmark is the supplied published index level, without matched leverage/costs. Returns and relative wealth are historical comparisons, not isolated alpha."
+}

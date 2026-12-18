@@ -1,6 +1,6 @@
 # 波动率归一化 Carry
 
-策略 ID 为 cta_vol_scaled_carry，权重 1/7。
+策略 ID 为 cta_vol_scaled_carry，权重 10%。
 
 选择距到期超过 30 天的最近两份有效合约，年化价差除以 15 日对数收益年化波动率。
 
@@ -8,4 +8,4 @@
 
 [计算入口](factor.py) · [完整参数](parameters.json)
 
-调用 build(inputs) 即可使用包内报告参数。统一输入由 china_cta.research.seven.prepare_inputs 准备。
+调用 build(inputs) 即可使用包内报告参数。统一输入由 china_cta.research.ten.prepare_inputs 准备。

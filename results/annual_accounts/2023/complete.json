@@ -1,0 +1,14 @@
+{
+  "year": 2023,
+  "first_date": "2023-01-03",
+  "last_date": "2023-12-29",
+  "complete_year": true,
+  "initial_capital": 50000000.0,
+  "ending_equity": 57798464.6173,
+  "net_pnl": 7798464.617299996,
+  "return_pct": 15.596929234599987,
+  "volatility_pct": 10.069811576236976,
+  "sharpe": 1.5493043595385456,
+  "max_drawdown_pct": 9.464141360508126,
+  "commission": 268695.382675
+}

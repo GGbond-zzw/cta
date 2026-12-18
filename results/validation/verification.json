@@ -1,0 +1,311 @@
+{
+  "summary": {
+    "account_mode": "annual_reset_50m",
+    "target_volatility": 0.1,
+    "total_net_pnl": 161011610.24719998,
+    "daily_return_sharpe": 2.0083931926935814,
+    "maximum_within_year_drawdown_pct": 10.209907101221926,
+    "annual": [
+      {
+        "year": 2013,
+        "first_date": "2013-01-04",
+        "last_date": "2013-12-31",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 79982988.1148,
+        "net_pnl": 29982988.114800006,
+        "return_pct": 59.9659762296,
+        "volatility_pct": 12.26472042331091,
+        "sharpe": 4.120553362895132,
+        "max_drawdown_pct": 4.047965037037771,
+        "commission": 288361.88525
+      },
+      {
+        "year": 2014,
+        "first_date": "2014-01-02",
+        "last_date": "2014-12-31",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 65015747.8495,
+        "net_pnl": 15015747.8495,
+        "return_pct": 30.03149569900001,
+        "volatility_pct": 11.283071888905983,
+        "sharpe": 2.4513952125504628,
+        "max_drawdown_pct": 7.633297152387786,
+        "commission": 425202.15052499995
+      },
+      {
+        "year": 2015,
+        "first_date": "2015-01-05",
+        "last_date": "2015-12-31",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 59979356.2519,
+        "net_pnl": 9979356.251900002,
+        "return_pct": 19.958712503800015,
+        "volatility_pct": 8.948729239165297,
+        "sharpe": 2.145425848688287,
+        "max_drawdown_pct": 4.091867392271875,
+        "commission": 525588.748122065
+      },
+      {
+        "year": 2016,
+        "first_date": "2016-01-04",
+        "last_date": "2016-12-30",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 62008904.1382,
+        "net_pnl": 12008904.1382,
+        "return_pct": 24.01780827640001,
+        "volatility_pct": 12.548860347463691,
+        "sharpe": 1.8346008873437376,
+        "max_drawdown_pct": 7.106422836286097,
+        "commission": 614630.8617900432
+      },
+      {
+        "year": 2017,
+        "first_date": "2017-01-03",
+        "last_date": "2017-12-29",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 60433855.5071,
+        "net_pnl": 10433855.507100001,
+        "return_pct": 20.867711014199998,
+        "volatility_pct": 8.936309059149343,
+        "sharpe": 2.235702849814986,
+        "max_drawdown_pct": 3.1912093269214847,
+        "commission": 266954.4929182064
+      },
+      {
+        "year": 2018,
+        "first_date": "2018-01-02",
+        "last_date": "2018-12-28",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 55151379.3374,
+        "net_pnl": 5151379.337399997,
+        "return_pct": 10.302758674799994,
+        "volatility_pct": 10.01545012048411,
+        "sharpe": 1.0654050729572426,
+        "max_drawdown_pct": 8.003028852683446,
+        "commission": 356885.66256232903
+      },
+      {
+        "year": 2019,
+        "first_date": "2019-01-02",
+        "last_date": "2019-12-31",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 52849390.7741,
+        "net_pnl": 2849390.774099998,
+        "return_pct": 5.698781548200005,
+        "volatility_pct": 9.551240124438632,
+        "sharpe": 0.646914263343572,
+        "max_drawdown_pct": 10.209907101221926,
+        "commission": 310719.22588131204
+      },
+      {
+        "year": 2020,
+        "first_date": "2020-01-02",
+        "last_date": "2020-12-31",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 80653701.2463,
+        "net_pnl": 30653701.246299997,
+        "return_pct": 61.307402492600005,
+        "volatility_pct": 12.620673853131503,
+        "sharpe": 3.9951693200181557,
+        "max_drawdown_pct": 4.661928296669549,
+        "commission": 312638.75366144674
+      },
+      {
+        "year": 2021,
+        "first_date": "2021-01-04",
+        "last_date": "2021-12-31",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 56561216.2327,
+        "net_pnl": 6561216.232699998,
+        "return_pct": 13.122432465399992,
+        "volatility_pct": 10.128016251844357,
+        "sharpe": 1.313166504715294,
+        "max_drawdown_pct": 8.329529339403818,
+        "commission": 290098.7673002154
+      },
+      {
+        "year": 2022,
+        "first_date": "2022-01-04",
+        "last_date": "2022-12-30",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 55642348.4961,
+        "net_pnl": 5642348.496100001,
+        "return_pct": 11.284696992200004,
+        "volatility_pct": 8.084293402801144,
+        "sharpe": 1.4177847409811952,
+        "max_drawdown_pct": 5.000214783552293,
+        "commission": 155781.50392500003
+      },
+      {
+        "year": 2023,
+        "first_date": "2023-01-03",
+        "last_date": "2023-12-29",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 57798464.6173,
+        "net_pnl": 7798464.617299996,
+        "return_pct": 15.596929234599987,
+        "volatility_pct": 10.069811576236976,
+        "sharpe": 1.5493043595385456,
+        "max_drawdown_pct": 9.464141360508126,
+        "commission": 268695.382675
+      },
+      {
+        "year": 2024,
+        "first_date": "2024-01-02",
+        "last_date": "2024-12-31",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 52196790.6223,
+        "net_pnl": 2196790.622299999,
+        "return_pct": 4.393581244600009,
+        "volatility_pct": 9.003099965355872,
+        "sharpe": 0.5421746772006022,
+        "max_drawdown_pct": 7.160715335438073,
+        "commission": 313209.37767
+      },
+      {
+        "year": 2025,
+        "first_date": "2025-01-02",
+        "last_date": "2025-12-31",
+        "complete_year": true,
+        "initial_capital": 50000000.0,
+        "ending_equity": 59983246.1675,
+        "net_pnl": 9983246.167499997,
+        "return_pct": 19.966492334999984,
+        "volatility_pct": 11.54082134277407,
+        "sharpe": 1.693921151885591,
+        "max_drawdown_pct": 6.920009113628134,
+        "commission": 335508.83252500003
+      },
+      {
+        "year": 2026,
+        "first_date": "2026-01-05",
+        "last_date": "2026-10-21",
+        "complete_year": false,
+        "initial_capital": 50000000.0,
+        "ending_equity": 62754220.892,
+        "net_pnl": 12754220.891999997,
+        "return_pct": 25.508441784000002,
+        "volatility_pct": 13.591411396170333,
+        "sharpe": 2.2742496696429693,
+        "max_drawdown_pct": 5.3382309231937874,
+        "commission": 271779.107955
+      }
+    ],
+    "year_end_closures": [
+      {
+        "year": 2013,
+        "date": "2013-12-31",
+        "close_fills": 17,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2014,
+        "date": "2014-12-31",
+        "close_fills": 25,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2015,
+        "date": "2015-12-31",
+        "close_fills": 30,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2016,
+        "date": "2016-12-30",
+        "close_fills": 35,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2017,
+        "date": "2017-12-29",
+        "close_fills": 31,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2018,
+        "date": "2018-12-28",
+        "close_fills": 34,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2019,
+        "date": "2019-12-31",
+        "close_fills": 32,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2020,
+        "date": "2020-12-31",
+        "close_fills": 45,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2021,
+        "date": "2021-12-31",
+        "close_fills": 45,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2022,
+        "date": "2022-12-30",
+        "close_fills": 47,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2023,
+        "date": "2023-12-29",
+        "close_fills": 51,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2024,
+        "date": "2024-12-31",
+        "close_fills": 53,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      },
+      {
+        "year": 2025,
+        "date": "2025-12-31",
+        "close_fills": 56,
+        "remaining_contracts": 0,
+        "exact_close_verified": true
+      }
+    ],
+    "no_cross_year_return_from_capital_reset": true,
+    "final_year_partial": true
+  },
+  "source_hashes": {
+    "results\\current10_all_products_carry_freshness_signals_20261218\\portfolio_signals.parquet": "4b16eddde83f737c74fb02ac431a016f77435558e007d946697a1daf028d306a",
+    "research\\candidate_factor_screen\\add11_to_frozen7_full_2013_2026_20261208\\prepared.pkl": "83abf5b335560bfadb4b694ea7f9bcef8f3f30b079a9c35ce71b718a09ce2ad5",
+    "scripts\\run_latest_annual_account.py": "a98142c8117c08aa3cea5c873da2c61e28258cabe9ce39b56643207904961526",
+    "china_cta\\formal_backtest\\native_account.py": "30102d84cd8155ff3ba0327f8819bfe3a915353e20476bdd44eebfb4295c1dfb",
+    "china_cta\\formal_backtest\\minute_execution.py": "13122988a4966ae869c9afa1a139cddd33a49a99f3458a5865ad726c3cac849d",
+    "config\\opening_execution.json": "7fc8bea33b8e6f0933f9fd8088695bddd0a0846b9cd1a2bb93efbefd28a82153"
+  },
+  "benchmark_missing": 0
+}

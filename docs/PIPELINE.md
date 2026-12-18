@@ -1,19 +1,14 @@
-# 七因子计算与验证
+# V2.1 运行说明
 
-基准为 frozen7_marginal_2013_2026_20261207 中的 equal_weight7 账户。独立账户来自 frozen10_full_2013_2026_20261207_aligned，诊断来自 frozen7_diagnosis_20261207。参数保留完整精度，因子 ID 里的数字是历史名称。
+在根目录使用 Python 3.11，先安装 requirements.txt。只核验交付成果可直接运行最后两个入口。全量复算所需本地输入见 [DATA.md](DATA.md)。
 
-| 因子 | 报告参数与计算 |
-|---|---|
-| 历史偏度 | 336 日收益偏度反向 |
-| 截面动量 | 回看 234 日，跳过 56 日，在当期可交易池内排序 |
-| 平滑收盘 Carry | 主力与更近到期合约的收盘价计算年化价差，平滑 5 日，信号死区 0.05 |
-| 成交量爆发波动反转 | 成交量异常变化 30 日、波动率均值 55 日、相关 15 日、平滑 55 日，负方向 |
-| 相对 Carry | 剩余期限大于 15 日，20 日波动率，指数平滑 com 180，减去当日截面中位数 |
-| 波动率归一化 Carry | 剩余期限大于 30 日，15 日波动率 |
-| 趋势加速度 | 快慢指数均线 32 和 128 日，26 日价格变化标准差归一化，取 8 日差 |
+~~~text
+python scripts/10_prepare_data.py --inputs ../ten_factor_private --stage-benchmark
+python scripts/60_rebuild_signals.py --inputs ../ten_factor_private --output runs/signals
+python scripts/65_calibrate.py
+python scripts/70_native_backtest.py --inputs ../ten_factor_private --output runs/replay --compact-calibration
+python scripts/80_diagnosis.py
+python scripts/90_report.py
+~~~
 
-每条腿资金预算 1/7，先净合并再成交。初始资金 5,000 万元，保证金预算为实时权益的 50%，滑点 1 跳，成交量上限 25%，收盘价结算。2012 年开始风险预热，60 日事前波动率至少需要 40 个观测，平滑 15 日，杠杆上限 10。按预热账户 250 日实现波动率修正，修正系数上限 2。20% 为目标波动率。
-
-回放时重新计算七条公式。测试比较全期与逐年指标，并核对信号、杠杆、每日账户、持仓和成交指纹。指纹按原行序计算，浮点数保留九位小数，忽略重新分配的 exec_id 和 order_id。期末权益为 5,335,732,401.609 元。
-
-本次从行情重跑了七因子组合。另用原七个单因子和组合账本验证归因。没有重新执行全部七个独立账户和七个剔除账户，也没有重做报告里的加速度替代实验或重新生成 Word。
+10 校验标准化快照并复制基准，60 从公式生成并核对信号。65 使用已归档年度校准账本重算杠杆。70 默认重新生成信号、校准并执行正式账户。若仅运行第一遍，加 --calibration-only；随后同一命令去掉该标志并加 --resume 复用年度检查点。新实验必须使用新输出目录。80 核验交付账本和报告。90 读取归档日收益及图表生成离线 HTML，保留原始 Word。独立南华对照使用 scripts/compare_nanhua_indices.py --help。

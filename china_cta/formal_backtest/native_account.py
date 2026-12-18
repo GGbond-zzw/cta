@@ -69,6 +69,7 @@ class NativeAccountConfig:
     log_level: str = "warning"
     strategy_name: str = "china_cta_native_4f_vol20"
     margin_basis: str = "live_equity"
+    liquidate_at_end_close: bool = False
 
 
 def load_market(
@@ -111,43 +112,7 @@ def load_market(
     return {"bars": bars, "instruments": instruments, "terms": terms}
 
 
-def combine_sleeves(
-    sleeve_signals: pd.DataFrame,
-    weights: Mapping[str, float],
-    *,
-    capital_share: float = 1.0,
-) -> pd.DataFrame:
-    """Turn per-sleeve signals into one signed capital exposure per product.
-
-    A sleeve holds ``signal`` units of notional per instrument, spread evenly
-    across the instruments it trades that day; the sleeve itself gets ``weight``
-    of capital.  This mirrors the research engine's "mean of instrument returns"
-    convention, which is what keeps the two layers comparable.
-    """
-
-    frame = sleeve_signals.loc[sleeve_signals["signal"].ne(0)].copy()
-    if frame.empty:
-        return pd.DataFrame(columns=["trading_date", "product", "exposure"])
-    counts = (
-        frame.groupby(["trading_date", "sleeve"], observed=True)["signal"]
-        .size()
-        .rename("sleeve_size")
-        .reset_index()
-    )
-    frame = frame.merge(counts, on=["trading_date", "sleeve"], how="left")
-    frame["weight"] = (
-        frame["sleeve"].map(dict(weights)).fillna(0.0).astype(float)
-        * capital_share
-        * frame["signal"].astype(float)
-        / frame["sleeve_size"].astype(float)
-    )
-    return (
-        frame.groupby(["trading_date", "product"], observed=True)["weight"]
-        .sum()
-        .rename("exposure")
-        .reset_index()
-    )
-
+from china_cta.portfolio import combine_sleeves
 
 def trading_days(bars: pd.DataFrame) -> np.ndarray:
     return np.sort(bars["trading_date"].unique())
@@ -165,139 +130,7 @@ def next_trading_day(dates: Iterable[object], calendar: np.ndarray) -> dict[pd.T
     return mapping
 
 
-def product_close_returns(
-    market: Mapping[str, pd.DataFrame],
-    dominant: pd.DataFrame,
-    prices: pd.DataFrame | None = None,
-) -> pd.DataFrame:
-    """Daily close-to-close returns per product.
-
-    ``prices`` should be the ratio-adjusted continuous series used by the
-    research layer; without it the raw dominant contract closes are used, which
-    carry a spurious jump every time the dominant contract rolls.
-    """
-
-    if prices is not None and len(prices):
-        frame = prices.loc[:, ["trading_date", "underlying_symbol", "close"]].copy()
-        frame["trading_date"] = pd.to_datetime(frame["trading_date"])
-        pivot = (
-            frame.pivot_table(
-                index="trading_date",
-                columns="underlying_symbol",
-                values="close",
-                aggfunc="last",
-            )
-            .sort_index()
-        )
-        pivot = pivot.where(pivot.gt(0))
-        returns = pivot.pct_change(fill_method=None)
-        return returns.mask(~np.isfinite(returns))
-
-    bars = market["bars"]
-    close = bars.loc[:, ["trading_date", "order_book_id", "close"]].copy()
-    close["trading_date"] = pd.to_datetime(close["trading_date"])
-    close = (
-        close.drop_duplicates(["trading_date", "order_book_id"])
-        .set_index(["trading_date", "order_book_id"])["close"]
-    )
-    frame = dominant.loc[:, ["trading_date", "product", "dominant_order_book_id"]].copy()
-    frame["trading_date"] = pd.to_datetime(frame["trading_date"])
-    index = pd.MultiIndex.from_arrays(
-        [frame["trading_date"], frame["dominant_order_book_id"].astype(str)]
-    )
-    frame["close"] = close.reindex(index).to_numpy()
-    pivot = (
-        frame.pivot_table(
-            index="trading_date", columns="product", values="close", aggfunc="last"
-        )
-        .sort_index()
-    )
-    pivot = pivot.where(pivot.gt(0))
-    returns = pivot.pct_change(fill_method=None)
-    return returns.mask(~np.isfinite(returns))
-
-
-def ex_ante_leverage(
-    unit_exposures: pd.DataFrame,
-    market: Mapping[str, pd.DataFrame],
-    dominant: pd.DataFrame,
-    *,
-    target: float,
-    window: int = 60,
-    cap: float = 10.0,
-    min_periods: int = 40,
-    prices: pd.DataFrame | None = None,
-    smoothing: int = 15,
-) -> pd.Series:
-    """Leverage that puts the *predicted* book volatility at ``target``.
-
-    The prediction uses only the return history available before the session the
-    orders execute in, so it is free of look-ahead.  The covariance matrix is
-    shrunk towards a constant-correlation form: ``cov = D (rho + (1 - rho) I) D``
-    with ``D = diag(sigma)`` and ``rho`` the mean pairwise correlation.
-    """
-
-    empty = pd.Series(dtype=float)
-    if unit_exposures is None or len(unit_exposures) == 0:
-        return empty
-    returns = product_close_returns(market, dominant, prices)
-    if returns.empty:
-        return empty
-    weights = (
-        unit_exposures.groupby(["trading_date", "product"], observed=True)[
-            "capital_units"
-        ]
-        .sum()
-        .unstack("product")
-        .sort_index()
-    )
-    values: dict[pd.Timestamp, float] = {}
-    for date, row in weights.iterrows():
-        stamp = pd.Timestamp(date)
-        history = returns.loc[returns.index < stamp].tail(window)
-        book = row.dropna().astype(float)
-        book = book[book.ne(0.0)]
-        if len(history) < min_periods or book.empty:
-            values[stamp] = 1.0
-            continue
-        assets = [str(column) for column in book.index if column in history.columns]
-        if not assets:
-            values[stamp] = 1.0
-            continue
-        sample = history.loc[:, assets].dropna(axis=1, how="any")
-        if sample.shape[1] == 0 or len(sample) < min_periods:
-            values[stamp] = 1.0
-            continue
-        sigma = sample.std(ddof=1).to_numpy(dtype=float)
-        matrix = sample.corr().to_numpy(dtype=float)
-        size = matrix.shape[0]
-        if size > 1:
-            off_diagonal = matrix[~np.eye(size, dtype=bool)]
-            rho = float(np.nanmean(off_diagonal))
-        else:
-            rho = 0.0
-        if not math.isfinite(rho):
-            rho = 0.0
-        rho = min(max(rho, -0.5), 0.95)
-        covariance = np.outer(sigma, sigma) * (rho + (1.0 - rho) * np.eye(size))
-        vector = book.reindex(list(sample.columns)).fillna(0.0).to_numpy(dtype=float)
-        variance = float(vector @ covariance @ vector)
-        if not math.isfinite(variance) or variance <= 0.0:
-            values[stamp] = 1.0
-            continue
-        predicted = math.sqrt(variance) * math.sqrt(252.0)
-        if not math.isfinite(predicted) or predicted <= 1e-12:
-            values[stamp] = cap
-            continue
-        values[stamp] = float(min(max(target / predicted, 0.0), cap))
-    series = pd.Series(values, dtype=float).sort_index()
-    if smoothing and smoothing > 1:
-        # Inverting a small predicted variance is numerically fragile: smooth the
-        # ratio so a noisy 60-session covariance window cannot swing the book.
-        series = series.ewm(span=smoothing, adjust=False).mean()
-        series = series.clip(upper=cap)
-    return series
-
+from china_cta.risk import product_close_returns, ex_ante_leverage
 
 def build_target_quantities(
     exposure: pd.DataFrame,
@@ -604,7 +437,37 @@ def annotate_execution_time(
     frame["product"] = frame["order_book_id"].astype(str).map(product_of)
     frame["night_session"] = is_night.to_numpy()
     frame[EXECUTION_TIME_COLUMN] = (fill_date + offset).dt.strftime("%Y-%m-%d %H:%M:%S")
+    recorded_times = pd.to_datetime(frame[column])
+    close_fills = recorded_times.dt.hour.ge(15)
+    frame.loc[close_fills, EXECUTION_TIME_COLUMN] = recorded_times.loc[close_fills].dt.strftime("%Y-%m-%d %H:%M:%S")
+    frame.loc[close_fills, "night_session"] = False
     return frame
+
+
+def liquidate_at_exact_close(context, bar_dict, broker, order_to):
+    from types import SimpleNamespace
+
+    contracts = sorted({position.order_book_id for position in context.portfolio.get_positions() if position.quantity != 0})
+    for contract in contracts:
+        close = float(bar_dict[contract].close)
+        if not math.isfinite(close) or close <= 0:
+            raise ValueError(f"Cannot liquidate {contract}: missing closing price")
+    for contract in contracts:
+        matcher = broker._get_matcher(contract)
+        fields = ['_slippage_decider', '_volume_limit', '_inactive_limit', '_price_limit']
+        previous = {field: getattr(matcher, field) for field in fields}
+        try:
+            matcher._slippage_decider = SimpleNamespace(get_trade_price=lambda order, price: price)
+            matcher._volume_limit = False
+            matcher._inactive_limit = False
+            matcher._price_limit = False
+            order_to(contract, 0)
+        finally:
+            for field, value in previous.items():
+                setattr(matcher, field, value)
+    remaining = [position.order_book_id for position in context.portfolio.get_positions() if position.quantity != 0]
+    if remaining:
+        raise RuntimeError(f"End-close liquidation incomplete: {remaining}")
 
 
 def run_native_account_dynamic(
@@ -614,6 +477,7 @@ def run_native_account_dynamic(
     tick_sizes: Mapping[str, float] | None = None,
     night_products: Collection[str] | None = None,
     session_calendar: Iterable[Any] | None = None,
+    minute_executor: Any | None = None,
 ) -> dict[str, Any]:
     """Replay capital-unit exposures, re-sizing every session off live equity."""
 
@@ -633,13 +497,19 @@ def run_native_account_dynamic(
     tick_map = {str(key): float(value) for key, value in (tick_sizes or {}).items()}
 
     def init(context: Any) -> None:
-        _install_opening_slippage(config.slippage_ticks, tick_map)
+        if minute_executor is None:
+            _install_opening_slippage(config.slippage_ticks, tick_map)
+        else:
+            from rqalpha.environment import Environment
+            from china_cta.formal_backtest.minute_execution import install_native_minute_bridge
+            context._minute_matcher = install_native_minute_bridge(Environment.get_instance())
         if contract_ids:
             update_universe(contract_ids)
         context._native_schedule = schedule
         context._native_processed = processed
         context._native_filled = filled
         context._native_sizing = sizing
+        context._known_close_equity = float(config.initial_capital)
 
     def open_auction(context: Any, bar_dict: Any) -> None:
         del bar_dict
@@ -647,7 +517,7 @@ def run_native_account_dynamic(
         today = pd.Timestamp(raw if raw is not None else context.now).normalize()
         if today not in schedule or today in processed:
             return
-        equity = float(context.portfolio.total_value)
+        equity = float(context._known_close_equity) if minute_executor is not None else float(context.portfolio.total_value)
         planned = plan_day_targets(schedule[today], equity, config)
         wanted = {
             str(record.order_book_id): int(record.target_quantity)
@@ -659,18 +529,29 @@ def run_native_account_dynamic(
             for position in context.portfolio.get_positions()
             if position.quantity != 0
         }
-        for contract in sorted(held - set(wanted)):
-            order_to(contract, 0)
-        for contract, quantity in wanted.items():
-            order_to(contract, quantity)
+        if minute_executor is not None:
+            from china_cta.formal_backtest.minute_execution import execute_native_window
+            target_budgets = {}
+            for record in schedule[today].itertuples(index=False):
+                product = product_of(str(record.order_book_id))
+                amount = abs(wanted.get(str(record.order_book_id),0))*float(record.price)*float(record.multiplier)
+                target_budgets[product] = target_budgets.get(product,0)+amount
+            execute_native_window(minute_executor, context, wanted, context._minute_matcher, order_to, target_budgets)
+        else:
+            for contract in sorted(held - set(wanted)):
+                order_to(contract, 0)
+            for contract, quantity in wanted.items():
+                order_to(contract, quantity)
         if not planned.empty:
             filled.append(planned)
         processed.add(today)
 
     def handle_bar(context: Any, bar_dict: Any) -> None:
-        del bar_dict
         raw = getattr(context, "trading_dt", None)
         today = pd.Timestamp(raw if raw is not None else context.now).normalize()
+        if config.liquidate_at_end_close and today == pd.Timestamp(config.end_date):
+            from rqalpha.environment import Environment
+            liquidate_at_exact_close(context, bar_dict, Environment.get_instance().broker, order_to)
         for position in context.portfolio.get_positions():
             if position.quantity == 0:
                 continue
@@ -683,6 +564,7 @@ def run_native_account_dynamic(
                     "quantity": sign * int(position.quantity),
                 }
             )
+        context._known_close_equity = float(context.portfolio.total_value)
 
     rqalpha_config = build_rqalpha_config(config)
     result = run_func(
@@ -696,17 +578,25 @@ def run_native_account_dynamic(
     )
     unprocessed = sorted(set(schedule) - processed)
     analyser = result.get("sys_analyser", {})
+    trades = annotate_execution_time(
+        analyser.get("trades"), session_calendar or schedule, night_products
+    )
+    if minute_executor is not None and trades is not None and not trades.empty:
+        trades[EXECUTION_TIME_COLUMN] = pd.to_datetime(trades["datetime"]).dt.strftime("%Y-%m-%d %H:%M:%S")
+        trades["night_session"] = pd.to_datetime(trades["datetime"]).dt.normalize().lt(
+            pd.to_datetime(trades.trading_datetime).dt.normalize())
     return {
         "portfolio": analyser.get("portfolio"),
-        "trades": annotate_execution_time(
-            analyser.get("trades"), session_calendar or schedule, night_products
-        ),
+        "trades": trades,
         "summary": analyser.get("summary", {}),
         "unprocessed_dates": [date.date().isoformat() for date in unprocessed],
         "rqalpha_config": rqalpha_config,
         "positions": pd.DataFrame(snapshots, columns=list(POSITION_COLUMNS)),
         "targets": targets,
         "sizing": pd.DataFrame(sizing),
+        "minute_execution": pd.DataFrame(minute_executor.audit) if minute_executor is not None else pd.DataFrame(),
+        "roll_risk_audit": pd.DataFrame(minute_executor.risk_audit) if minute_executor is not None else pd.DataFrame(),
+        "actual_risk_exposures": pd.DataFrame(minute_executor.actual_risk_positions) if minute_executor is not None else pd.DataFrame(),
     }
 
 

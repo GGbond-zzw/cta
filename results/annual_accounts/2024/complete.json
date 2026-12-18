@@ -1,0 +1,14 @@
+{
+  "year": 2024,
+  "first_date": "2024-01-02",
+  "last_date": "2024-12-31",
+  "complete_year": true,
+  "initial_capital": 50000000.0,
+  "ending_equity": 52196790.6223,
+  "net_pnl": 2196790.622299999,
+  "return_pct": 4.393581244600009,
+  "volatility_pct": 9.003099965355872,
+  "sharpe": 0.5421746772006022,
+  "max_drawdown_pct": 7.160715335438073,
+  "commission": 313209.37767
+}

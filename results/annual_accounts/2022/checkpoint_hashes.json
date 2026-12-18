@@ -1,0 +1,14 @@
+{
+  "daily.parquet": "ba2ffeed4d847ed87aa138dee7721f1496ac5005cf94bcdf1eaaed8308c9fdf7",
+  "trades.parquet": "188504fcdb87ad10004e322427d74b01cade0a84f19885d84ebd2d57f519282c",
+  "positions.parquet": "8d36fc30b8aa753845496cbfd81f58d89b4f4bdcd38ba524dfa4918a2f2d1e71",
+  "targets.parquet": "1a5b99973bea4aedfff7e9d6406f0b24bafbb6c951a49d58f9b5e9f45c322219",
+  "sizing.parquet": "79325d15c919757e4ad05ab41b889e380dd785522644e28043971e0a9721d499",
+  "minute_execution.parquet": "472e94655e0609b0a6a14f93ba1c14da10052f917ea30efb722d3d1817593f70",
+  "roll_risk_audit.parquet": "a69a62742b7ea324e7bed36d63f4debc49d75edc9e333f6eb0d5338bd1d2e4bc",
+  "actual_risk_exposures.parquet": "64bb58804b826c992d1b56088a4693bf56f84d3c8a67b0d5c0e2b250a8546299",
+  "execution_completion.csv": "3137e93046c13e14b012da80eab521ab074906d16aa36ae5890e3194ecf8f4b1",
+  "special_settlement_fills.csv": "e8b7c2dcb0a6ca113d94242e55cb35bd9068d57ddd9597eb0ef020b3543d8a00",
+  "minute_sources.json": "2ee9301644aada81aa07288f074e6d7c746504281043f786ee8c76993887afbd",
+  "complete.json": "b5e484ac4a7a7f84cda35b1fae76042501cb20e3ccbff0784009dd38f55bc6b6"
+}

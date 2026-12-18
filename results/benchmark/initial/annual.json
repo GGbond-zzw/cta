@@ -1,0 +1,128 @@
+[
+  {
+    "year": 2013,
+    "start": "2013-01-04",
+    "end": "2013-12-31",
+    "days": 238,
+    "strategy_return": 0.5996597622960023,
+    "benchmark_return": -0.12368741660381699,
+    "return_difference_pp": 72.33471788998193
+  },
+  {
+    "year": 2014,
+    "start": "2014-01-02",
+    "end": "2014-12-31",
+    "days": 245,
+    "strategy_return": 0.30031495699000055,
+    "benchmark_return": -0.16542535584243745,
+    "return_difference_pp": 46.5740312832438
+  },
+  {
+    "year": 2015,
+    "start": "2015-01-05",
+    "end": "2015-12-31",
+    "days": 244,
+    "strategy_return": 0.19958712503799858,
+    "benchmark_return": -0.1452354982647509,
+    "return_difference_pp": 34.48226233027495
+  },
+  {
+    "year": 2016,
+    "start": "2016-01-04",
+    "end": "2016-12-30",
+    "days": 244,
+    "strategy_return": 0.2401780827639992,
+    "benchmark_return": 0.5133812048304578,
+    "return_difference_pp": -27.32031220664586
+  },
+  {
+    "year": 2017,
+    "start": "2017-01-03",
+    "end": "2017-12-29",
+    "days": 244,
+    "strategy_return": 0.20867711014200085,
+    "benchmark_return": 0.07854635208266547,
+    "return_difference_pp": 13.01307580593354
+  },
+  {
+    "year": 2018,
+    "start": "2018-01-02",
+    "end": "2018-12-28",
+    "days": 243,
+    "strategy_return": 0.10302758674799972,
+    "benchmark_return": -0.05830638570057933,
+    "return_difference_pp": 16.133397244857907
+  },
+  {
+    "year": 2019,
+    "start": "2019-01-02",
+    "end": "2019-12-31",
+    "days": 244,
+    "strategy_return": 0.05698781548199805,
+    "benchmark_return": 0.15582523905480072,
+    "return_difference_pp": -9.883742357280267
+  },
+  {
+    "year": 2020,
+    "start": "2020-01-02",
+    "end": "2020-12-31",
+    "days": 243,
+    "strategy_return": 0.6130740249260005,
+    "benchmark_return": 0.0741047875257923,
+    "return_difference_pp": 53.89692374002082
+  },
+  {
+    "year": 2021,
+    "start": "2021-01-04",
+    "end": "2021-12-31",
+    "days": 243,
+    "strategy_return": 0.13122432465400102,
+    "benchmark_return": 0.20942631172604953,
+    "return_difference_pp": -7.820198707204851
+  },
+  {
+    "year": 2022,
+    "start": "2022-01-04",
+    "end": "2022-12-30",
+    "days": 242,
+    "strategy_return": 0.1128469699220005,
+    "benchmark_return": 0.19663025831000214,
+    "return_difference_pp": -8.378328838800165
+  },
+  {
+    "year": 2023,
+    "start": "2023-01-03",
+    "end": "2023-12-29",
+    "days": 242,
+    "strategy_return": 0.15596929234599965,
+    "benchmark_return": 0.062050019742424745,
+    "return_difference_pp": 9.391927260357491
+  },
+  {
+    "year": 2024,
+    "start": "2024-01-02",
+    "end": "2024-12-31",
+    "days": 242,
+    "strategy_return": 0.04393581244600031,
+    "benchmark_return": -0.012620729478957426,
+    "return_difference_pp": 5.655654192495774
+  },
+  {
+    "year": 2025,
+    "start": "2025-01-02",
+    "end": "2025-12-31",
+    "days": 243,
+    "strategy_return": 0.19966492335000052,
+    "benchmark_return": 0.054016270974615255,
+    "return_difference_pp": 14.564865237538527
+  },
+  {
+    "year": 2026,
+    "start": "2026-01-05",
+    "end": "2026-10-21",
+    "days": 191,
+    "strategy_return": 0.25508441783999936,
+    "benchmark_return": 0.11976878524846901,
+    "return_difference_pp": 13.531563259153035
+  }
+]

@@ -1,0 +1,543 @@
+{
+  "method": "10pct sleeve weight; reserved-slot desired exposure; signal close t mapped to next official session and same contract; next open-to-close gross directional mark; no leverage, fees, slippage, volume, integer lots or residual holdings. Sum of daily marks, not compounded return or actual account attribution.",
+  "rows": [
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "factor": "acc_price",
+      "signal_direction_sum_bp": 7.10924756009861,
+      "active_product_days": 3196,
+      "valid_product_days": 3196,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4884230287859825
+    },
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "factor": "acc_vol",
+      "signal_direction_sum_bp": 0.08185617586930452,
+      "active_product_days": 3196,
+      "valid_product_days": 3196,
+      "missing_product_days": 0,
+      "positive_fraction": 0.49217772215269084
+    },
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "factor": "cta_acceleration",
+      "signal_direction_sum_bp": 9.424951134111017,
+      "active_product_days": 3196,
+      "valid_product_days": 3196,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4971839799749687
+    },
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "factor": "cta_relative_carry",
+      "signal_direction_sum_bp": -7.579500207619836,
+      "active_product_days": 3188,
+      "valid_product_days": 3188,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4780426599749059
+    },
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "factor": "cta_vol_scaled_carry",
+      "signal_direction_sum_bp": -8.399021451108883,
+      "active_product_days": 3165,
+      "valid_product_days": 3165,
+      "missing_product_days": 0,
+      "positive_fraction": 0.48562401263823063
+    },
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "factor": "historical_skewness_252d",
+      "signal_direction_sum_bp": 3.057417551862307,
+      "active_product_days": 3196,
+      "valid_product_days": 3196,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4718397997496871
+    },
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "factor": "liquidation_conflict_factor",
+      "signal_direction_sum_bp": 4.434815579779762,
+      "active_product_days": 191,
+      "valid_product_days": 191,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4816753926701571
+    },
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "factor": "our_close_carry_smooth5",
+      "signal_direction_sum_bp": -47.979518943623496,
+      "active_product_days": 2927,
+      "valid_product_days": 2927,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4875298940895114
+    },
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "factor": "volume_burst_vol_reversal_60d",
+      "signal_direction_sum_bp": -1.8719116136241924,
+      "active_product_days": 3196,
+      "valid_product_days": 3196,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4937421777221527
+    },
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "factor": "xsmom_252_21",
+      "signal_direction_sum_bp": -18.949934034968848,
+      "active_product_days": 3188,
+      "valid_product_days": 3188,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4880803011292346
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "factor": "acc_price",
+      "signal_direction_sum_bp": 7.218278110463589,
+      "active_product_days": 2850,
+      "valid_product_days": 2850,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5003508771929824
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "factor": "acc_vol",
+      "signal_direction_sum_bp": 2.501192630243687,
+      "active_product_days": 2850,
+      "valid_product_days": 2850,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5056140350877193
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "factor": "cta_acceleration",
+      "signal_direction_sum_bp": 9.14608677872968,
+      "active_product_days": 2850,
+      "valid_product_days": 2850,
+      "missing_product_days": 0,
+      "positive_fraction": 0.49859649122807015
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "factor": "cta_relative_carry",
+      "signal_direction_sum_bp": -9.954552259886652,
+      "active_product_days": 2850,
+      "valid_product_days": 2850,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4768421052631579
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "factor": "cta_vol_scaled_carry",
+      "signal_direction_sum_bp": -24.25362644822438,
+      "active_product_days": 2812,
+      "valid_product_days": 2812,
+      "missing_product_days": 0,
+      "positive_fraction": 0.48613086770981506
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "factor": "historical_skewness_252d",
+      "signal_direction_sum_bp": -0.9324983852112098,
+      "active_product_days": 2850,
+      "valid_product_days": 2850,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4982456140350877
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "factor": "liquidation_conflict_factor",
+      "signal_direction_sum_bp": 4.381662872588134,
+      "active_product_days": 181,
+      "valid_product_days": 181,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5303867403314917
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "factor": "our_close_carry_smooth5",
+      "signal_direction_sum_bp": -37.216917079194275,
+      "active_product_days": 2366,
+      "valid_product_days": 2366,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4881656804733728
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "factor": "volume_burst_vol_reversal_60d",
+      "signal_direction_sum_bp": -1.448207420956366,
+      "active_product_days": 2850,
+      "valid_product_days": 2850,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4943859649122807
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "factor": "xsmom_252_21",
+      "signal_direction_sum_bp": -13.426231717558055,
+      "active_product_days": 2850,
+      "valid_product_days": 2850,
+      "missing_product_days": 0,
+      "positive_fraction": 0.49719298245614035
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "factor": "acc_price",
+      "signal_direction_sum_bp": -13.377722236278624,
+      "active_product_days": 1378,
+      "valid_product_days": 1378,
+      "missing_product_days": 0,
+      "positive_fraction": 0.44847605224963716
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "factor": "acc_vol",
+      "signal_direction_sum_bp": -1.7111453199049647,
+      "active_product_days": 1378,
+      "valid_product_days": 1378,
+      "missing_product_days": 0,
+      "positive_fraction": 0.49201741654571846
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "factor": "cta_acceleration",
+      "signal_direction_sum_bp": -9.454793204980652,
+      "active_product_days": 1378,
+      "valid_product_days": 1378,
+      "missing_product_days": 0,
+      "positive_fraction": 0.45718432510885343
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "factor": "cta_relative_carry",
+      "signal_direction_sum_bp": -0.7852506045797251,
+      "active_product_days": 1314,
+      "valid_product_days": 1314,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5015220700152208
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "factor": "cta_vol_scaled_carry",
+      "signal_direction_sum_bp": -0.6428686615266975,
+      "active_product_days": 1366,
+      "valid_product_days": 1366,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5029282576866764
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "factor": "historical_skewness_252d",
+      "signal_direction_sum_bp": -0.41125270237282824,
+      "active_product_days": 1340,
+      "valid_product_days": 1340,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5022388059701492
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "factor": "liquidation_conflict_factor",
+      "signal_direction_sum_bp": 1.3426704412127546,
+      "active_product_days": 89,
+      "valid_product_days": 89,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5280898876404494
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "factor": "our_close_carry_smooth5",
+      "signal_direction_sum_bp": 2.1271781250110053,
+      "active_product_days": 1358,
+      "valid_product_days": 1358,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5051546391752577
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "factor": "volume_burst_vol_reversal_60d",
+      "signal_direction_sum_bp": 0.047094071077086845,
+      "active_product_days": 1378,
+      "valid_product_days": 1378,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4869375907111756
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "factor": "xsmom_252_21",
+      "signal_direction_sum_bp": -9.34720466844067,
+      "active_product_days": 1314,
+      "valid_product_days": 1314,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5228310502283106
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "factor": "acc_price",
+      "signal_direction_sum_bp": 5.448305657934269,
+      "active_product_days": 1151,
+      "valid_product_days": 1151,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5021720243266724
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "factor": "acc_vol",
+      "signal_direction_sum_bp": 11.20124943861213,
+      "active_product_days": 1151,
+      "valid_product_days": 1151,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5091225021720244
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "factor": "cta_acceleration",
+      "signal_direction_sum_bp": 5.250520742742198,
+      "active_product_days": 1151,
+      "valid_product_days": 1151,
+      "missing_product_days": 0,
+      "positive_fraction": 0.49782797567332754
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "factor": "cta_relative_carry",
+      "signal_direction_sum_bp": -0.6652230446420511,
+      "active_product_days": 1106,
+      "valid_product_days": 1106,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4891500904159132
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "factor": "cta_vol_scaled_carry",
+      "signal_direction_sum_bp": -19.87642719914399,
+      "active_product_days": 1138,
+      "valid_product_days": 1138,
+      "missing_product_days": 0,
+      "positive_fraction": 0.47451669595782076
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "factor": "historical_skewness_252d",
+      "signal_direction_sum_bp": 0.7413325903501058,
+      "active_product_days": 1151,
+      "valid_product_days": 1151,
+      "missing_product_days": 0,
+      "positive_fraction": 0.48479582971329277
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "factor": "liquidation_conflict_factor",
+      "signal_direction_sum_bp": -4.0738647764052,
+      "active_product_days": 70,
+      "valid_product_days": 70,
+      "missing_product_days": 0,
+      "positive_fraction": 0.32857142857142857
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "factor": "our_close_carry_smooth5",
+      "signal_direction_sum_bp": -23.487055719799447,
+      "active_product_days": 1037,
+      "valid_product_days": 1037,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4802314368370299
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "factor": "volume_burst_vol_reversal_60d",
+      "signal_direction_sum_bp": -2.2859032903724747,
+      "active_product_days": 1151,
+      "valid_product_days": 1151,
+      "missing_product_days": 0,
+      "positive_fraction": 0.46568201563857514
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "factor": "xsmom_252_21",
+      "signal_direction_sum_bp": -24.508757485467335,
+      "active_product_days": 1106,
+      "valid_product_days": 1106,
+      "missing_product_days": 0,
+      "positive_fraction": 0.47468354430379744
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "factor": "acc_price",
+      "signal_direction_sum_bp": -1.031941600887588,
+      "active_product_days": 680,
+      "valid_product_days": 680,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4661764705882353
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "factor": "acc_vol",
+      "signal_direction_sum_bp": 44.09248473860389,
+      "active_product_days": 680,
+      "valid_product_days": 680,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5573529411764706
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "factor": "cta_acceleration",
+      "signal_direction_sum_bp": 20.02682274611919,
+      "active_product_days": 680,
+      "valid_product_days": 680,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5058823529411764
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "factor": "cta_relative_carry",
+      "signal_direction_sum_bp": -8.18056904270779,
+      "active_product_days": 680,
+      "valid_product_days": 680,
+      "missing_product_days": 0,
+      "positive_fraction": 0.47205882352941175
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "factor": "cta_vol_scaled_carry",
+      "signal_direction_sum_bp": -32.59189260292938,
+      "active_product_days": 672,
+      "valid_product_days": 672,
+      "missing_product_days": 0,
+      "positive_fraction": 0.47470238095238093
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "factor": "historical_skewness_252d",
+      "signal_direction_sum_bp": -0.8367392843453573,
+      "active_product_days": 680,
+      "valid_product_days": 680,
+      "missing_product_days": 0,
+      "positive_fraction": 0.48676470588235293
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "factor": "liquidation_conflict_factor",
+      "signal_direction_sum_bp": 5.192167512901151,
+      "active_product_days": 71,
+      "valid_product_days": 71,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5070422535211268
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "factor": "our_close_carry_smooth5",
+      "signal_direction_sum_bp": -37.14563363544258,
+      "active_product_days": 618,
+      "valid_product_days": 618,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4854368932038835
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "factor": "volume_burst_vol_reversal_60d",
+      "signal_direction_sum_bp": 1.0680412612223489,
+      "active_product_days": 680,
+      "valid_product_days": 680,
+      "missing_product_days": 0,
+      "positive_fraction": 0.5029411764705882
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "factor": "xsmom_252_21",
+      "signal_direction_sum_bp": -61.04094635745955,
+      "active_product_days": 680,
+      "valid_product_days": 680,
+      "missing_product_days": 0,
+      "positive_fraction": 0.4338235294117647
+    }
+  ],
+  "agreement": [
+    {
+      "peak": "2019-07-16",
+      "trough": "2020-01-13",
+      "days_six_or_more_negative": 50,
+      "days_any_diagnostic": 122
+    },
+    {
+      "peak": "2023-02-03",
+      "trough": "2023-05-25",
+      "days_six_or_more_negative": 33,
+      "days_any_diagnostic": 75
+    },
+    {
+      "peak": "2014-09-25",
+      "trough": "2015-01-29",
+      "days_six_or_more_negative": 32,
+      "days_any_diagnostic": 83
+    },
+    {
+      "peak": "2018-10-26",
+      "trough": "2019-01-02",
+      "days_six_or_more_negative": 15,
+      "days_any_diagnostic": 46
+    },
+    {
+      "peak": "2021-10-18",
+      "trough": "2021-11-15",
+      "days_six_or_more_negative": 7,
+      "days_any_diagnostic": 20
+    }
+  ],
+  "no_account_replay": true,
+  "source_hashes": {
+    "results\\vol10\\portfolio_signals.parquet": "4b16eddde83f737c74fb02ac431a016f77435558e007d946697a1daf028d306a",
+    "results\\current10_vol10_detailed_formal_report_20261218\\report_analysis.json": "151347df21a2a355550462c7054d43f87f8b36e8215ac460cc916b61a26e0d2d",
+    "research\\candidate_factor_screen\\add11_to_frozen7_full_2013_2026_20261208\\prepared.pkl": "83abf5b335560bfadb4b694ea7f9bcef8f3f30b079a9c35ce71b718a09ce2ad5"
+  }
+}

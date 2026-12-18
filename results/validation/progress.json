@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "report": "results\\vol10\\单轮10因子目标波动率10%年度5000万元与15分钟撮合全周期回测.html",
+  "delivery_report": "results\\vol10\\benchmark_comparison_validated\\单轮10因子目标波动率10%全周期绩效与南华指数及执行核验.html",
+  "updated_at": "2026-12-18T15:21:59.135090",
+  "original_delivery_report": "results\\vol10\\benchmark_comparison\\单轮10因子目标波动率10%全周期绩效与南华指数完整对比.html",
+  "final_validation": "final_validation.json",
+  "delivery_report_sha256": "cbebadb2acf28e4d5bddbccf67fc3c0c1b25ef3345065cf22ac373e0924f6d20"
+}

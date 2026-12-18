@@ -1,0 +1,111 @@
+{
+  "task": "单轮10因子目标波动率10%年度5000万元与15分钟撮合全周期回测",
+  "weights": {
+    "acc_price": 0.1,
+    "acc_vol": 0.1,
+    "cta_acceleration": 0.1,
+    "cta_relative_carry": 0.1,
+    "cta_vol_scaled_carry": 0.1,
+    "historical_skewness_252d": 0.1,
+    "liquidation_conflict_factor": 0.1,
+    "our_close_carry_smooth5": 0.1,
+    "volume_burst_vol_reversal_60d": 0.1,
+    "xsmom_252_21": 0.1
+  },
+  "target_volatility": 0.1,
+  "optimization": false,
+  "parameters": {
+    "price_window": 10,
+    "vol_window": 40,
+    "event_life": 3,
+    "shock_z": 2.03329960573743,
+    "price_scale": 0.8690370658956621,
+    "scale": 1.233674440506751,
+    "volume_window": 10,
+    "volume_scale": 1.1589705978132532,
+    "oi_window": 1,
+    "oi_normalization": 120,
+    "oi_scale": 1.0091724526965886
+  },
+  "source_hashes": {
+    "results\\conflict_factors150_20261214\\liquidation_conflict_factor_frozen_signals.parquet": "274bf55861262781c0a8eacd70b9fad0572d864e87b94a88004597fcf09b19a7",
+    "results\\conflict_factors150_20261214\\frozen_selection.json": "0a9ed2e0b93efedf9eb3de56ef14953c41b00fc2b175c526e9f53eb0d9469d13",
+    "research\\candidate_factor_screen\\frozen7_marginal_2013_2026_20261207\\frozen_signals.parquet": "a1e804a852ff9bb571a1947dd775171c7a0094c81e17e48756caec99d0c265b2",
+    "research\\candidate_factor_screen\\acc_split150_20261208\\acc_price_signals.parquet": "55fb44ad45a79b0518b634880ab6a01edbfab3a6d7382c16087427c379df798d",
+    "research\\candidate_factor_screen\\acc_split150_20261208\\acc_vol_signals.parquet": "07ef84764fe84f93441fafaa1171c87fd85e1490732c5527b15e4abd96e47468"
+  },
+  "baseline": "Existing fixed9 signals; added factor uses the same fixed9 target for conflict direction",
+  "period": [
+    "2013-01-01",
+    "2026-10-21"
+  ],
+  "test_start": "2024-01-01",
+  "test_already_inspected": true,
+  "signal_readiness": {
+    "factor": "historical_skewness_252d",
+    "lookback": 336,
+    "scale": 2.6757318388407483,
+    "warmup": "all cached RQData history before information date",
+    "exclude_until_finite": true,
+    "scope": "skewness sleeve only",
+    "conflict_dependency_recomputed": true
+  },
+  "account_mode": "annual_reset_50m",
+  "carry_missing_policy": "Superseded: every eligible ready product has a slot; zero, missing and invalid slots are not redistributed",
+  "carry_members": [
+    "our_close_carry_smooth5",
+    "cta_vol_scaled_carry",
+    "cta_relative_carry"
+  ],
+  "yearly_initial_capital": 50000000.0,
+  "within_year_sizing": "live_equity",
+  "final_close": "Complete years at exact final-session close, actual commission, no exit slippage or volume/price-limit restriction for the explicitly requested forced-close accounting assumption; regular trades retain original constraints.",
+  "first_signal": "Previous official session close, including prior-year last session.",
+  "risk_calibration": "250-session net account returns, annual capital flows excluded; no artificial reset returns.",
+  "partial_2026": "Data ends2026-10-21; no fictitious year-end liquidation.",
+  "opening_execution": {
+    "mode": "causal_minute_window",
+    "price_method": "minute_close",
+    "annual_exit_exception": "Complete years only: force all positions flat at final-session exact close with native fees; exempt minute participation and slippage. Partial years retain actual positions.",
+    "window_minutes": 15,
+    "comparison_windows": [],
+    "participation_rate": 0.5,
+    "continue_until_complete": true,
+    "quality_error_settlement": false,
+    "quality_exception_sessions": [
+      "WS1305|2013-05-03",
+      "WS1305|2013-05-06"
+    ],
+    "slippage_ticks": 1.0,
+    "exclude_unverified_first_minute": true,
+    "sealed_limit_zero_fill": true,
+    "missing_minutes": "skip_invalid_ohlcv_minutes_preserve_actual_positions_and_last_known_marks_no_forced_fills",
+    "minute_cache": "data/cache/opening_execution",
+    "roll_policy": "product_notional_budget_less_actual_positions_and_unconfirmed_open_orders",
+    "roll_target_budget": "fixed_preopening_post_margin_integer_target_notional",
+    "roll_same_minute_close_credit": false,
+    "roll_close_lead_minutes": 0,
+    "roll_reverse_policy": "close_opposite_actual_positions_before_opening",
+    "actual_risk_monitor": "retain_every_held_contract_including_untargeted_residuals",
+    "first_minute_note": "Normal fills exclude the unverified first minute. Initial slicing horizon is fixed at15; unfinished orders continue through subsequent official minute sessions. Zero-volume or sealed-limit markets are not data errors and are not force-filled.",
+    "exception_price": "Allowlisted data faults only: first15 valid turnover VWAP else volume-weighted minute-close proxy else available-close mean proxy; settle no earlier than minute15.",
+    "exception_constraints": "Only explicitly registered quality-fault contract-dates may bypass minute volume cap and slippage. Retain broker, margin, product budget and actual-position constraints. Keep raw market closes separate from special execution prices. Other zero-volume or sealed-limit sessions cannot force-fill.",
+    "end_of_day_residual": "record_unfilled_and_reconcile_next_session_against_actual_positions_and_latest_target"
+  },
+  "slot_policy": "all_factors_eligible_zero_missing_invalid_reserved",
+  "relative_carry_freshness": {
+    "mode": "current_session_required",
+    "scope": "all eligible products, not a symbol allowlist",
+    "parameters": {
+      "v": 20,
+      "smooth_com": 180,
+      "min_days": 15,
+      "scale": 7.9324383102322455
+    },
+    "cash_slots": "retain eligible allocation slots when current curve or volatility is invalid",
+    "history": "retain EWM state; exclude invalid current inputs before median and current strength statistics",
+    "account_status": "current10_carryfresh_vol10_fullcycle_20261218 completed at10pct target"
+  },
+  "status": "completed",
+  "risk_model": "Unchanged constant-correlation estimate,60-session history,15-session leverage smoothing;250-session account calibration uses the same target."
+}

@@ -1,0 +1,11 @@
+{
+  "source_report": "results\\current10_vol10_detailed_formal_report_20261218\\十因子等权CTA策略详细研究报告_10%目标_2013至2026年10月.docx",
+  "source_sha256": "69e359a586e02a395353151bf86b5e1d13d427039e0ff9417fcf4d3eb7a178e9",
+  "display_names": "reference-cta-20261115\\config\\factor_display_names.json",
+  "display_names_sha256": "dff2ef1c0b6222cf30b87b758e9b8bdf092fdf94cf686b0c2c71abff8f5621b1",
+  "factor_diagnostics": "10pct sleeve weight; reserved-slot desired exposure; signal close t mapped to next official session and same contract; next open-to-close gross directional mark; no leverage, fees, slippage, volume, integer lots or residual holdings. Sum of daily marks, not compounded return or actual account attribution.",
+  "backtest_rerun": false,
+  "risk_algorithm_changed": false,
+  "deleted_section": "实盘适配与执行计划",
+  "writing_style": "Formal derivatives strategy template; seven-factor reference register; concise, no FAQ or story metaphors."
+}

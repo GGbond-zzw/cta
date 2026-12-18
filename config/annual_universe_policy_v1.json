@@ -1,0 +1,58 @@
+{
+  "policy_id": "annual_universe_v1_20261203",
+  "status": "annual_backtest_integration",
+  "effective_scope": "future_annual_universe_research",
+  "first_holding_year": 2010,
+  "ranking_period": "previous_complete_calendar_year",
+  "monthly_score": "median_valid_daily_v2_score",
+  "monthly_min_valid_score_share": 0.9,
+  "monthly_top_share": 0.7,
+  "monthly_rank_cutoff": "floor(share * historical_month_live_commodity_code_count)",
+  "min_pass_months": 10,
+  "require_december_pass": true,
+  "require_live_at_year_end": true,
+  "score_lookback_sessions": 60,
+  "score_weights": {
+    "median_turnover_cny": 0.4,
+    "median_oi_notional_cny": 0.25,
+    "p10_proxy_contract_turnover_cny": 0.25,
+    "recent_turnover_ratio": 0.1
+  },
+  "daily_hard_filters": {
+    "min_data_share": 0.9,
+    "min_price_share": 0.9,
+    "min_active_share": 0.9,
+    "min_recent_price_share": 0.9,
+    "min_recent_turnover_ratio": 0.25,
+    "min_priced_volume_and_oi_coverage": 0.95,
+    "require_positive_proxy_turnover_p10": true
+  },
+  "capacity": {
+    "enabled": false,
+    "reason": "User removed the new 0.5 percent capacity gate on 2026-12-03; retain original account and execution settings.",
+    "lookback_sessions": 60,
+    "turnover_quantile": 0.1,
+    "max_daily_participation": 0.005,
+    "annual_screen_reference_date": "previous_year_last_trading_day",
+    "annual_screen_contract": "daily_max_oi_real_contract_proxy",
+    "require_execution_contract_check_before_orders": true,
+    "order_budget_cny": null,
+    "missing_order_budget_action": "report_capacity_ceiling_only_do_not_certify_capacity_pass",
+    "missing_liquidity_action": "fail_capacity_check",
+    "failed_execution_capacity_action": "reduce_or_skip_order_no_automatic_risk_redistribution"
+  },
+  "annual_ordering": ["median_all_valid_monthly_scores_desc", "underlying_symbol_asc"],
+  "max_products": 30,
+  "fill_shortfall": false,
+  "code_alias_policy": "historical_codes_no_automatic_merge",
+  "factor_availability": {
+    "evaluation": "per_factor_per_product_per_signal_date",
+    "parameters": "existing_qualified_factor_parameters_unchanged",
+    "warmup": "factor_implementation_required_valid_history_and_dependencies",
+    "missing_history_action": "no_new_target_for_unavailable_factor_product",
+    "future_fill_allowed": false,
+    "automatic_weight_redistribution": false
+  },
+  "run_experiments": true,
+  "replace_existing_fixed_pool": false
+}

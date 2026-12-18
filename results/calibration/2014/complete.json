@@ -1,0 +1,14 @@
+{
+  "year": 2014,
+  "first_date": "2014-01-02",
+  "last_date": "2014-12-31",
+  "complete_year": true,
+  "initial_capital": 50000000.0,
+  "ending_equity": 61786933.478,
+  "net_pnl": 11786933.478,
+  "return_pct": 23.57386695599999,
+  "volatility_pct": 9.368752580877903,
+  "sharpe": 2.3715128811713333,
+  "max_drawdown_pct": 6.755556207735136,
+  "commission": 344076.52194999997
+}

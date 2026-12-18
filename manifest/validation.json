@@ -1,0 +1,12 @@
+{
+  "report_sha256": "23e3df4c32ab902332d23bcb6074f527383765dcf9b665478867dd1ee5cc5e10",
+  "result_files": 431,
+  "signal_count": 988880,
+  "max_signal_difference": 0,
+  "calibrated_leverage_values": 4041,
+  "leverage_exact": true,
+  "independent_full_minute_rerun": false,
+  "tests_passed": 61,
+  "version": "2.1.0",
+  "mapped_files_sha256_equal": 431
+}

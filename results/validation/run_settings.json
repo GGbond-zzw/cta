@@ -1,0 +1,4 @@
+{
+  "target_volatility": 0.1,
+  "risk_model": "unchanged_constant_correlation_60d_smoothing15_account_calibration250"
+}

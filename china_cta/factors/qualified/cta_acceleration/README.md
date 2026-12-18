@@ -1,6 +1,6 @@
 # 趋势加速度
 
-策略 ID 为 cta_acceleration，权重 1/7。
+策略 ID 为 cta_acceleration，权重 10%。
 
 以 32 日和 128 日指数均线之差除以收盘价一阶差分的 26 日样本标准差，再减去 8 日前该值。两条均线均使用 adjust=True，至少观察各自跨度的交易日。
 
@@ -8,4 +8,4 @@
 
 [计算入口](factor.py) · [完整参数](parameters.json)
 
-调用 build(inputs) 即可使用包内报告参数。统一输入由 china_cta.research.seven.prepare_inputs 准备。
+调用 build(inputs) 即可使用包内报告参数。统一输入由 china_cta.research.ten.prepare_inputs 准备。

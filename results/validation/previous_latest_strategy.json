@@ -1,0 +1,5 @@
+{
+  "role": "historical source before account replay",
+  "original_sha256": "05b00c9faa60e59d85b3a47479120738c95082d779d28592072b5fa9fa93a9c4",
+  "active_config": "config/latest_strategy.json"
+}

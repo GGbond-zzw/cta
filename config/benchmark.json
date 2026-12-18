@@ -1,0 +1,21 @@
+{
+  "name": "南华商品综合指数",
+  "code": "NH0100.NHF",
+  "raw_file": "data/benchmarks/nanhua/NH0100_NHF_132ad8fb2891.xlsx",
+  "normalized_file": "data/benchmarks/nanhua/NH0100_NHF_132ad8fb2891.parquet",
+  "source_sha256": "132ad8fb2891fd0cee358744dfdda9d077c9b01b8a7c4efb1ffa04ef30d74a23",
+  "source": "用户上传的历史Excel，表尾标注数据来源：Wind；仅作比较基准，策略行情仍使用米筐",
+  "sheet": "file",
+  "date_column": "C",
+  "close_column": "G",
+  "first_date": "2004-06-01",
+  "last_date": "2026-12-14",
+  "rows": 5481,
+  "annualization": 252,
+  "risk_free_rate": 0,
+  "alignment": "Strict account-session coverage; benchmark close-to-close returns including prior close before first account session; no forward fill or interpolation.",
+  "report_naming": "Each report filename, heading and chart title includes a concrete task name.",
+  "default_comparison_metrics": ["total_time_weighted_return", "annualized_geometric_return", "annualized_arithmetic_return", "annualized_volatility", "sharpe_rf0", "maximum_drawdown", "calmar", "drawdown_dates"],
+  "default_comparison_periods": ["full_period", "2013_2023_development", "2024_onward_reviewed_test", "each_calendar_year"],
+  "annual_reset_reporting": "Separate actual accumulated PnL from cash-flow-adjusted time-weighted reference NAV. Never treat annual resets as returns or call reference compounding an actual compounded trading account."
+}

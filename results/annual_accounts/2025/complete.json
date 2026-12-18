@@ -1,0 +1,14 @@
+{
+  "year": 2025,
+  "first_date": "2025-01-02",
+  "last_date": "2025-12-31",
+  "complete_year": true,
+  "initial_capital": 50000000.0,
+  "ending_equity": 59983246.1675,
+  "net_pnl": 9983246.167499997,
+  "return_pct": 19.966492334999984,
+  "volatility_pct": 11.54082134277407,
+  "sharpe": 1.693921151885591,
+  "max_drawdown_pct": 6.920009113628134,
+  "commission": 335508.83252500003
+}

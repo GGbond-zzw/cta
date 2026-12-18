@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "benchmark_dates_unique": true,
+  "full_account_calendar": true,
+  "first_day_return_retained": true,
+  "account_equity_reconciled": true,
+  "index_nav_reconciled": true,
+  "max_published_return_rounding_difference": 4.999999999992424e-05
+}

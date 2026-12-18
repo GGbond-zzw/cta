@@ -1,16 +1,11 @@
 {
-  "inputs/continuous_prices.parquet": "8f533adf79038f47ea145facbb7c546b31181587861fc8ca0226ee8c4b49ea7d",
-  "inputs/contract_snapshots.parquet": "11e4f56c28e258858f8aae1315672127ebd1d1c1aec69f3d7d512a8eb78f3aaa",
-  "inputs/dominant_map.parquet": "5f6f2e3dae3ff487dc68ad466a9a8fe48d84895840608013f30db570cd713b20",
-  "inputs/mining_panel.parquet": "7cd1575c0a2dc4e1202ff747341a4aca0ec21f41ca5d85f112194b9127dac43f",
-  "inputs/native_bars_44.parquet": "fb2471ffa61eb5495c0f84adaa2ccbf7cea9640fbc5d85248ac771eda801d187",
-  "inputs/native_bars_46.parquet": "7d883b2e91d51615464b671666e7ff2f64e981c1b0884a96884ddc380019d492",
-  "inputs/native_instruments_44.parquet": "241c965ce8e63311cb434298896716c15d41a4581126149a1e7cb57dab2e1a92",
-  "inputs/native_instruments_46.parquet": "64f7e10d3d414f9df0f9d95fa002fd3ccc332eeb71e3a9876c4856a691abddff",
-  "inputs/pools.json": "74848bdcd1f419eb83aa40aeed474df09d0cb6369f8a29b12110b4e54630eece",
-  "inputs/universe.parquet": "504aca3f74157d39f5eeb503293dadb9d164303f202f98f30456fe9d336d13c4",
-  "bundle/futures.h5": "561d610ef9a10567eac3e2e57cb8f43aecad3a8d81cf2ee09c0dd16481d28090",
-  "bundle/instruments.pk": "60ec2d63bbb27120be120048c341b55af9448a53f5bf1328cfd4c913379b730b",
-  "bundle/future_info.json": "8555d4476e5becacddca11e900d9f2d0ea5231c598ba76d8f812453ac5ed789e",
-  "bundle/trading_dates.npy": "254698ec8004136ba21f155bb43258f40242c2228fee8d8d04a7cee7e973d85f"
+  "continuous_prices.parquet": "8f533adf79038f47ea145facbb7c546b31181587861fc8ca0226ee8c4b49ea7d",
+  "contract_snapshots.parquet": "11e4f56c28e258858f8aae1315672127ebd1d1c1aec69f3d7d512a8eb78f3aaa",
+  "dominant_map.parquet": "5f6f2e3dae3ff487dc68ad466a9a8fe48d84895840608013f30db570cd713b20",
+  "mining_panel.parquet": "7cd1575c0a2dc4e1202ff747341a4aca0ec21f41ca5d85f112194b9127dac43f",
+  "native_bars_44.parquet": "fb2471ffa61eb5495c0f84adaa2ccbf7cea9640fbc5d85248ac771eda801d187",
+  "native_bars_46.parquet": "7d883b2e91d51615464b671666e7ff2f64e981c1b0884a96884ddc380019d492",
+  "native_instruments_44.parquet": "241c965ce8e63311cb434298896716c15d41a4581126149a1e7cb57dab2e1a92",
+  "native_instruments_46.parquet": "64f7e10d3d414f9df0f9d95fa002fd3ccc332eeb71e3a9876c4856a691abddff",
+  "universe.parquet": "504aca3f74157d39f5eeb503293dadb9d164303f202f98f30456fe9d336d13c4"
 }

@@ -1,0 +1,16 @@
+{
+  "name": "liquidation_conflict_factor",
+  "parameters": {
+    "price_window": 10,
+    "vol_window": 40,
+    "event_life": 3,
+    "shock_z": 2.03329960573743,
+    "price_scale": 0.8690370658956621,
+    "scale": 1.233674440506751,
+    "volume_window": 10,
+    "volume_scale": 1.1589705978132532,
+    "oi_window": 1,
+    "oi_normalization": 120,
+    "oi_scale": 1.0091724526965886
+  }
+}

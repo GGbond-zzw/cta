@@ -1,0 +1,16 @@
+{
+  "version": "client_names_v1",
+  "scope": "Display names only; frozen IDs, formulas, signals and backtest results are unchanged.",
+  "factors": {
+    "historical_skewness_252d": {"name": "长周期收益偏态反转", "parameters": "336日收益偏度，尺度2.675732", "family": "价格行为", "role": "观察长期收益分布的不对称，反向表达修复假设"},
+    "xsmom_252_21": {"name": "中长期相对动量", "parameters": "234日回看，跳过最近56日，尺度0.859992", "family": "相对趋势", "role": "做多相对强者，做空相对弱者"},
+    "our_close_carry_smooth5": {"name": "近月主力期限溢价", "parameters": "近月对主力，5日平滑，尺度0.054474，信号阈值0.05", "family": "期限结构", "role": "观察近月相对主力的价格溢价"},
+    "volume_burst_vol_reversal_60d": {"name": "量变波动结构反转", "parameters": "55日平滑，15日相关，30日量变差分，55日波动结构平滑", "family": "价格行为", "role": "捕捉量变化与波动结构关联后的反向机会"},
+    "cta_relative_carry": {"name": "平滑相对期限溢价", "parameters": "两腿剩余期限>15天，20日波动，EWM com180，尺度7.932438", "family": "期限结构", "role": "比较不同商品经波动调整和平滑后的相对期限溢价"},
+    "cta_vol_scaled_carry": {"name": "波动调整期限溢价", "parameters": "两腿剩余期限>30天，15日波动，尺度2.724493", "family": "期限结构", "role": "衡量当日期限溢价相对于价格波动是否充分"},
+    "cta_acceleration": {"name": "标准化趋势强度变化", "parameters": "32/128日均线，26日价差波动，8日变化，尺度4.892189", "family": "趋势变化", "role": "同时观察趋势价差和波动分母共同引起的强度变化"},
+    "acc_price": {"name": "趋势价差变化", "parameters": "32/128日均线，26日价差波动，8日变化，尺度6.104776", "family": "趋势变化", "role": "单独观察快慢均线价差的变化"},
+    "acc_vol": {"name": "趋势波动分母变化", "parameters": "32/128日均线，70日价差波动，32日变化，尺度7.496733", "family": "趋势变化", "role": "观察波动变化如何放大或削弱原趋势强度"},
+    "liquidation_conflict_factor": {"name": "逆势放量减仓响应", "parameters": "10日价格，40日波动，3日事件，10日量比，1日持仓变化/120日标准化", "family": "冲突响应", "role": "冲击后价格与九因子基线冲突且放量减仓时给出反向贡献"}
+  }
+}
