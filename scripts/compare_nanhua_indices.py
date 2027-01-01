@@ -70,7 +70,7 @@ def configured_comparison():
     if args.register_source:
         config=dict(name='南华商品综合指数',code='NH0100.NHF',raw_file=raw.relative_to(ROOT).as_posix(),normalized_file=normalized.relative_to(ROOT).as_posix(),source_sha256=digest,
             source='用户上传的历史Excel，表尾标注数据来源：Wind；仅作比较基准，策略行情仍使用米筐',sheet=sheet_name,date_column='C',close_column='G',
-            first_date=str(benchmark.index.min().date()),last_date=str(benchmark.index.max().date()),rows=len(benchmark),annualization=252,risk_free_rate=0,
+            first_date=str(benchmark.index.min().date()),last_date=str(benchmark.index.max().date()),rows=len(benchmark),annualization=243,risk_free_rate=0,
             alignment='Strict account-session coverage; benchmark close-to-close returns including prior close before first account session; no forward fill or interpolation.',
             report_naming='Each report filename, heading and chart title includes a concrete task name.')
         if config_path.exists() and json.loads(config_path.read_text(encoding='utf-8'))!=config:raise FileExistsError('Existing benchmark configuration differs; preserve it before replacement')
@@ -110,16 +110,16 @@ def configured_comparison():
     for name in ['daily.parquet','complete.json','parameters.json','leverage.parquet']:
         if (account/name).exists():shutil.copyfile(account/name,account_copy/name)
     def stats(values):
-        wealth=(1+values).cumprod();vol=float(values.std(ddof=1)*np.sqrt(252))
+        wealth=(1+values).cumprod();vol=float(values.std(ddof=1)*np.sqrt(243))
         drawdown=1-wealth/wealth.cummax().clip(lower=1)
         trough=drawdown.idxmax()
         peak_value=max(1.,float(wealth.loc[:trough].max()))
         peak=str(wealth.loc[:trough].idxmax().date()) if wealth.loc[:trough].max()>=1 else '区间期初'
         recovered=wealth.loc[trough:][wealth.loc[trough:]>=peak_value-1e-12]
-        annual_return=float(wealth.iloc[-1]**(252/len(values))-1)
-        return dict(observations=len(values),total_return=float(wealth.iloc[-1]-1),annualized_return=float(wealth.iloc[-1]**(252/len(values))-1),
-            annualized_volatility=vol,sharpe=float(values.mean()/values.std(ddof=1)*np.sqrt(252)) if vol else None,
-            annualized_arithmetic_return=float(values.mean()*252),
+        annual_return=float(wealth.iloc[-1]**(243/len(values))-1)
+        return dict(observations=len(values),total_return=float(wealth.iloc[-1]-1),annualized_return=float(wealth.iloc[-1]**(243/len(values))-1),
+            annualized_volatility=vol,sharpe=float(values.mean()/values.std(ddof=1)*np.sqrt(243)) if vol else None,
+            annualized_arithmetic_return=float(values.mean()*243),
             max_drawdown=float(drawdown.max()),calmar=annual_return/float(drawdown.max()) if drawdown.max()>0 else None,
             drawdown_peak=peak,drawdown_trough=str(trough.date()),drawdown_recovery=str(recovered.index[0].date()) if len(recovered) else '区间内未修复')
     periods=[('全周期',returns),('2013—2023开发期',returns.loc[:'2023-12-31']),('2024年后已见测试',returns.loc['2024-01-01':])]
@@ -136,17 +136,17 @@ def configured_comparison():
         for series,label in [('strategy',args.strategy_label),('benchmark','南华商品综合指数')]:
             annual_metrics.append(dict(year=int(year),name=label,start=str(frame.index.min().date()),end=str(frame.index.max().date()),**stats(frame[series])))
     relative=returns.strategy-returns.benchmark
-    tracking=float(relative.std(ddof=1)*np.sqrt(252))
+    tracking=float(relative.std(ddof=1)*np.sqrt(243))
     comparison=dict(daily_return_correlation=float(returns.strategy.corr(returns.benchmark)),annualized_tracking_error=tracking,
-        information_ratio=float(relative.mean()*252/tracking) if tracking else None,
+        information_ratio=float(relative.mean()*243/tracking) if tracking else None,
         relative_wealth_return=float(nav.strategy.iloc[-1]/nav.benchmark.iloc[-1]-1),
         calendar_years_outperforming=sum(row['strategy_return']>row['benchmark_return'] for row in annual),years=len(annual))
     manifest=dict(task_name=title,created_utc=datetime.now(timezone.utc).isoformat(),account=str(account),account_sha256=hashlib.sha256((account/'daily.parquet').read_bytes()).hexdigest(),
         benchmark_config=str(config_path),benchmark_source_sha256=digest,benchmark_rows=len(benchmark),benchmark_start=str(benchmark.index.min().date()),benchmark_end=str(benchmark.index.max().date()),
         comparison_start=str(daily.index.min().date()),comparison_end=str(daily.index.max().date()),prior_close_date=str(anchor.date()),first_day_included=True,missing_dates=0,extra_dates=0,
         skipped_excel_rows=skipped,source_sheet=sheet_name,source_range=f'A2:K{max(row["excel_row"] for row in valid)}',
-        account_reused_without_refit=True,strategy_parameters_changed=False,annualization=252,risk_free_rate=0,annual_reset=annual_reset,strategy_label=args.strategy_label,source_code_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        comparison='Strategy is a native long/short account after costs with a20% volatility target. Benchmark is the supplied published index level, without matched leverage/costs. Returns and relative wealth are historical comparisons, not isolated alpha.')
+        account_reused_without_refit=True,strategy_parameters_changed=False,annualization=243,risk_free_rate=0,annual_reset=annual_reset,strategy_label=args.strategy_label,source_code_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        comparison='Strategy is a native long/short account after costs; the target is documented in the account batch run_settings.json. Benchmark is the supplied published index level, without matched leverage/costs. Returns and relative wealth are historical comparisons, not isolated alpha.')
     check=dict(status='passed',benchmark_dates_unique=True,full_account_calendar=True,first_day_return_retained=True,account_equity_reconciled=True,index_nav_reconciled=True,
         max_published_return_rounding_difference=float((benchmark.close.pct_change(fill_method=None)-benchmark.published_return).abs().max()))
     for name,values in [('metrics',metrics),('annual',annual),('annual_metrics',annual_metrics),('comparison',comparison),('manifest',manifest),('verification',check)]:
@@ -181,14 +181,36 @@ def configured_comparison():
         actual_pnl=float(daily.net_pnl.sum())
         index_reset_pnl=50_000_000.*sum(row['benchmark_return'] for row in annual)
         document+=f'<h2>年度5000万元重置：实际金额与参考收益分开</h2><p>策略累计净损益为{actual_pnl/1e4:,.2f}万元；不是单笔5000万元跨年复利账户。作为单独参考，若南华指数每年也以5000万元重置，按公布指数收益计算的累计损益为{index_reset_pnl/1e4:,.2f}万元（不是可交易账户，未扣成本）。下方时间加权净值通过剔除年度重置现金流后的逐日收益连乘得到；累计/几何年化收益只表示时间加权参考表现，不表示实际账户跨年复利收益，不可用累计净损益直接冒充累计复利收益。2026仅截至10月21日；未进行虚构年末强平。</p>'
-    document+='<h2>同区间指标</h2>'+table(displayed)+f'<p>日收益相关性：{comparison["daily_return_correlation"]:.3f}；年化跟踪误差：{tracking:.2%}；信息比率：{comparison["information_ratio"]:.3f}。相对财富比为两条归一化净值之比，并非净值之差。风险收益统计统一按252日、零无风险利率；2024年以后此前已查看，属于回顾性比较。</p>'+images+'<h2>年度比较</h2>'+table(annual_display)
-    document+='<h2>逐年收益、波动率、夏普与回撤完整对比</h2>'+table(yearly_display)+'<h2>最大回撤发生及修复区间</h2>'+table(drawdown_display)+'<p>计算口径：年化波动＝日收益样本标准差×√252；零无风险夏普＝日收益均值÷样本标准差×√252；几何年化＝时间加权累计净值^(252/交易日数)−1；最大回撤从包含期初净值1的历史高点计算；卡玛＝几何年化收益÷最大回撤。全周期回撤不按年份清零；年度回撤按各年独立期初净值1计算。2026期间收益不是全年收益。策略为扣费、含撮合约束的多空账户，南华为未匹配杠杆/成本的公布指数，指标差异不等于可实现alpha。</p>'
+    document+='<h2>同区间指标</h2>'+table(displayed)+f'<p>日收益相关性：{comparison["daily_return_correlation"]:.3f}；年化跟踪误差：{tracking:.2%}；信息比率：{comparison["information_ratio"]:.3f}。相对财富比为两条归一化净值之比，并非净值之差。风险收益统计统一按243日、零无风险利率；2024年以后此前已查看，属于回顾性比较。</p>'+images+'<h2>年度比较</h2>'+table(annual_display)
+    document+='<h2>逐年收益、波动率、夏普与回撤完整对比</h2>'+table(yearly_display)+'<h2>最大回撤发生及修复区间</h2>'+table(drawdown_display)+'<p>计算口径：年化波动＝日收益样本标准差×√243；零无风险夏普＝日收益均值÷样本标准差×√243；几何年化＝时间加权累计净值^(243/交易日数)−1；最大回撤从包含期初净值1的历史高点计算；卡玛＝几何年化收益÷最大回撤。全周期回撤不按年份清零；年度回撤按各年独立期初净值1计算。2026期间收益不是全年收益。策略为扣费、含撮合约束的多空账户，南华为未匹配杠杆/成本的公布指数，指标差异不等于可实现alpha。</p>'
     document+=f'<h2>日期与比较口径</h2><p>锚定上一个指数收盘日{anchor:%Y-%m-%d}，策略锚定初始5000万元，均为净值1；保留首个交易日收益，不因归一化丢掉首日盈亏。指数无缺失、无补值、无插值；年度收益由同一逐日收益复利计算，2026仅截至10月21日。策略允许多空，包含实际手续费、1tick滑点、保证金和整数手约束；指数点位不含同口径交易成本与动态杠杆，收益差不直接等于策略alpha。</p>'
     batch = account.parent
     settings_path = batch/'run_settings.json'
     if settings_path.is_file():
         settings = json.loads(settings_path.read_text(encoding='utf-8'))
-        document += f'<h2>本轮风险目标与执行例外</h2><p>先验风险倍数及250日账户校准均采用{settings["target_volatility"]:.0%}目标。目标不是实际波动率保证；仍沿用平均相关性、60日历史与15日倍数平滑，未实施板块收缩或新的风险上限。普通成交为分钟收盘价加减1跳、每分钟实际成交量50%上限；完整年度年末收盘强平保留原例外。全品种Carry时效与现金槽位修复已纳入，本轮与更早未修复20%版本的差异不能全部归因于目标降低。</p>'
+        risk_variant = settings.get('risk_variant', 'baseline')
+        risk_description = '沿用平均相关性、60日历史与双向15日倍数平滑。' if risk_variant == 'baseline' else f'研究对照方案为{html.escape(risk_variant)}：保留常相关风险模型与60日历史，加入缺价覆盖、异常禁止加杠杆及半正定检查；加杠杆15日平滑，降杠杆参数为{settings["risk_policy"]["decrease_span"] if settings["risk_policy"]["decrease_span"] is not None else 15}日（0表示立即下调）。'
+        if risk_variant == 'guarded_lw':
+            risk_description = '研究候选采用60日标准化收益的Ledoit–Wolf收缩相关矩阵，并还原各品种样本波动率；保留缺价覆盖、异常保护与双向15日倍率平滑，独立重算250日账户校准。'
+        if risk_variant in ('guarded_lw_final15', 'guarded_lw_final_down3'):
+            speed = '双向15跨度' if risk_variant == 'guarded_lw_final15' else '下降3/上升15跨度'
+            risk_description = f'研究候选固定60日全局LW收缩风险模型，将唯一一道常规平滑置于原始倍率乘独立250日校准系数之后，采用{speed}EWM；预热账户只平滑原始倍率一次，异常保护优先于校准及平滑。未新增预测风险硬预算，正式配置未切换。'
+        if risk_variant == 'guarded_sample':
+            risk_description = '研究候选采用完整样本相关矩阵，不收缩；保留60日历史、缺价覆盖、异常保护与双向15日倍率平滑，独立重算250日账户校准。'
+        if risk_variant == 'guarded_sector':
+            risk_description = '研究候选按已保存的静态五板块分类构造块对角样本相关目标，沿用全局Ledoit–Wolf系数进行受控分组收缩；组内相关不收缩，跨组相关按1-alpha缩放，不假定板块必然独立。该系数不是板块目标下重新求得的最优参数；保留60日历史、异常保护、双向15日平滑和独立250日校准。不新增板块仓位限额。'
+        if settings.get('risk_policy', {}).get('calibration_source'):
+            risk_description = '本轮为共用原LW基准A逐日250日校准系数的控制变量账户，不是候选独立校准绩效；保留60日LW及最终倍率下降3/上升15平滑，异常保护优先。校准公式未变，未实施预测—实现偏差校准。'
+        if settings.get('risk_policy', {}).get('bias_calibration_design'):
+            risk_description = '本轮为单位参考偏差校准研究账户，以B最终双向15平滑账户为控制，仅替换校准系数来源。使用250个官方观察日内标准化单位参考收益的样本标准差倒数，上限2；系数在观察收盘后用于下一交易日执行。缺失分级规则为至少238有效配对及20连续有效配对后仅允许降低系数，完整250窗口才允许双向更新；首次就绪前为1。没有叠加原账户目标校准，没有按全样本拟合常数，也不保证实现10%波动。正式默认配置及LW研究基准未切换。'
+        if settings.get('risk_policy', {}).get('normal_state_cap_policy'):
+            risk_description = '正常状态原始倍率不截断的研究E：只取消风险有效、非空持仓且无异常标志时的原始倍率10截断，异常状态仍保留原倍率及禁止增加保护。沿用D同一单位参考250日偏差校准、最终双向15平滑及全部资金成交规则；B预热仅为复用控制产物。不构成正式采用，不保证实际波动达到10%。'
+        target_description = '固定1倍原始信号，不计算组合风险、不设波动目标，也不使用250日校准。' if settings.get('risk_calculation') is False else f'先验风险倍数及250日账户校准均采用{settings["target_volatility"]:.0%}目标。'
+        if settings.get('risk_calculation') is False:
+            risk_description = '未按单因子波动率进行额外缩放。'
+        if settings.get('risk_policy', {}).get('bias_calibration_design'):
+            target_description = f'先验风险倍数采用{settings["target_volatility"]:.0%}软目标；250日校准改为修正单位参考的标准化投影波动尺度，不追踪最终账户至目标。'
+        document += f'<h2>本轮风险目标与执行例外</h2><p>{target_description}目标不是实际波动率保证；{risk_description}未实施板块收缩、快速波动叠加或最终总倍率硬上限。普通成交为分钟收盘价加减1跳、每分钟实际成交量50%上限；完整年度年末收盘强平保留原例外。全品种Carry时效与现金槽位规则不变。</p>'
     special_path = batch/'special_settlement_fills.csv'
     if special_path.is_file():
         special = pd.read_csv(special_path)

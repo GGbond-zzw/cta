@@ -10,7 +10,7 @@ from china_cta.factors.cta_common import mapped_signal
 
 import pandas as pd
 import numpy as np
-def conflict_tuning_context(payload,baseline):
+def conflict_tuning_context(payload,baseline,parameter_ranges=None):
     from china_cta.factors.cta_common import total_open_interest
     eligible=payload['eligible'].copy().astype(bool)
     dates=eligible.index;products=eligible.columns
@@ -28,7 +28,10 @@ def conflict_tuning_context(payload,baseline):
     def zscore(values,window,minimum):
         history=values.shift();return (values-history.rolling(window,min_periods=minimum).mean())/history.rolling(window,min_periods=minimum).std().replace(0,np.nan)
     context=dict(eligible=eligible,baseline=baseline.reindex(index=dates,columns=products).fillna(0),r1=select(returns),returns={},sigma={},volume={},oi={},warrant={})
-    for window in [1,2,3,5,10]:
+    ranges=parameter_ranges or {}
+    price_windows=sorted(set([1,2,3,5,10]+ranges.get('price_window',{}).get('choices',[])))
+    oi_normalizations=sorted(set([40,60,120]+ranges.get('oi_normalization',{}).get('choices',[])))
+    for window in price_windows:
         previous=group.close.shift(window);context['returns'][window]=select(np.log(close/previous.where(previous.gt(0))))
     for window in [15,26,40,60]:
         context['sigma'][window]=select(returns.groupby(bars.order_book_id).transform(lambda values:values.rolling(window,min_periods=window).std().shift()))
@@ -42,7 +45,7 @@ def conflict_tuning_context(payload,baseline):
     oi=totals.pivot(index='trading_date',columns='instrument',values='total_open_interest').reindex(index=dates,columns=products)
     for window in [1,2,3,5,10,20]:
         change=np.log(oi.where(oi.gt(0))/oi.shift(window).where(oi.shift(window).gt(0)))
-        for normalization in [40,60,120]:context['oi'][(window,normalization)]=zscore(change,normalization,40)
+        for normalization in oi_normalizations:context['oi'][(window,normalization)]=zscore(change,normalization,40)
     return context
 
 def conflict_factor_table(name,parameters,context):
@@ -65,5 +68,7 @@ def conflict_factor_table(name,parameters,context):
 
 
 def build(inputs, params=None):
-    context=conflict_tuning_context(inputs,inputs['baseline'])
-    return conflict_factor_table(FACTOR_NAME,params or PARAMETERS,context)
+    settings=params or PARAMETERS
+    ranges={name:dict(choices=[settings[name]]) for name in ['price_window','oi_normalization']}
+    context=conflict_tuning_context(inputs,inputs['baseline'],ranges)
+    return conflict_factor_table(FACTOR_NAME,settings,context)

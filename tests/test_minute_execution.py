@@ -12,6 +12,66 @@ from china_cta.formal_backtest.minute_execution import (
 )
 
 
+def test_opening_mean_executor_adverse_ticks_and_missing_tick():
+    from china_cta.formal_backtest.minute_execution import OpeningMeanExecutor
+    actual = {'A2005': 2}
+    submitted = []
+    stamp = pd.Timestamp('2020-01-02 09:15')
+    def submit(contract, planned, allowed, price, timestamp):
+        submitted.append((allowed, price))
+        actual[contract] = actual.get(contract, 0)+allowed
+        return allowed
+    executor = OpeningMeanExecutor(lambda contract, date: (100., stamp), {'A2005': 2}, 1)
+    executor.execute('2020-01-02', {'A2005': -3}, lambda: actual.copy(), submit)
+    assert submitted == [(-2, 98.), (-3, 98.)]
+    executor.execute('2020-01-03', {'A2005': 1}, lambda: actual.copy(), submit)
+    assert submitted[-2:] == [(3, 102.), (1, 102.)]
+    assert all(row['reference_price'] == 100 for row in executor.audit)
+    missing = OpeningMeanExecutor(lambda contract, date: (100., stamp), slippage_ticks=1)
+    with pytest.raises(ValueError, match='tick size'):
+        missing.execute('2020-01-04', {}, lambda: actual.copy(), submit)
+
+
+def test_opening_mean_is_arithmetic_includes_first_and_ignores_volume():
+    from china_cta.formal_backtest.minute_execution import opening_close_mean
+    dates = pd.date_range('2020-01-02 21:01', periods=16, freq='min')
+    frame = pd.DataFrame(dict(datetime=dates, close=list(range(100, 116)), volume=[0]*16))
+    value, stamp = opening_close_mean(frame, [[str(dates[0]), str(dates[-1])]])
+    assert value == 107 and stamp == dates[14]
+    frame.loc[15, 'close'] = 1000000
+    assert opening_close_mean(frame, [[str(dates[0]), str(dates[-1])]])[0] == 107
+    with pytest.raises(ValueError):
+        opening_close_mean(frame.drop(2), [[str(dates[0]), str(dates[-1])]])
+
+
+def test_opening_mean_executor_closes_before_reversal_and_has_no_volume_gate():
+    from china_cta.formal_backtest.minute_execution import OpeningMeanExecutor
+    actual = {'A2005': 100}
+    submitted = []
+    def submit(contract, planned, allowed, price, stamp):
+        actual[contract] = actual.get(contract, 0)+allowed
+        submitted.append((contract, allowed, price))
+        return allowed
+    executor = OpeningMeanExecutor(lambda contract, date:(107., pd.Timestamp('2020-01-02 21:15')))
+    executor.execute(pd.Timestamp('2020-01-03'), {'A2005': -50}, lambda:actual, submit)
+    assert submitted == [('A2005', -100, 107.), ('A2005', -50, 107.)]
+    assert actual['A2005'] == -50
+
+
+def test_opening_mean_executor_does_not_spend_next_morning_close_before_night_open():
+    from china_cta.formal_backtest.minute_execution import OpeningMeanExecutor
+    actual = {'C2005': 10}
+    submitted = []
+    def prices(contract, date):
+        return 100., pd.Timestamp('2020-01-02 21:15' if contract == 'AU2006' else '2020-01-03 09:15')
+    def submit(contract, planned, allowed, price, stamp):
+        actual[contract] = actual.get(contract, 0)+allowed
+        submitted.append(contract)
+        return allowed
+    OpeningMeanExecutor(prices).execute(pd.Timestamp('2020-01-03'), {'AU2006': 10}, lambda:actual, submit)
+    assert submitted == ['AU2006', 'C2005']
+
+
 @pytest.mark.parametrize('turnover',[0.,float('nan'),1e12])
 @pytest.mark.parametrize('side',[1,-1])
 def test_minute_close_price_ignores_turnover_and_keeps_cap_and_slippage(turnover,side):

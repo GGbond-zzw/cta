@@ -1,0 +1,26 @@
+{
+  "annualization": 243,
+  "target_volatility": 0.1,
+  "risk_model": "guarded_lw_final_down3",
+  "risk_variant": "guarded_lw_final_down3",
+  "risk_policy": {
+    "variant": "guarded_lw_final_down3",
+    "safety": true,
+    "covariance_model": "ledoit_wolf_correlation",
+    "decrease_span": 3,
+    "increase_span": 15,
+    "history_window": 60,
+    "calibration_window": 250,
+    "stale_quote_policy": "No leverage when latest required return is missing; incomplete fresh history uses gross-risk bound and prohibits increases.",
+    "smoothing_stage": "after_account_calibration",
+    "warm_account": "Single smoothing of raw LW multiplier without calibration; final account smooths raw times its own warm-account correction once.",
+    "research_realized_target_cap40": true,
+    "raw_multiplier_cap": 20,
+    "protected_raw_multiplier_cap": 10,
+    "final_multiplier_cap": 40,
+    "calibration_cap": 2,
+    "cap_stage": "before single final smoother; no hidden unclipped smoothing state",
+    "realized_volatility_target_mode": "own_uncalibrated_account_rolling250_soft10",
+    "forecast_risk_ceiling": null
+  }
+}

@@ -6,7 +6,7 @@ import numpy as np
 
 def combine_sleeves(
     sleeve_signals: pd.DataFrame,
-    weights: Mapping[str, float],
+    weights: Mapping[str, float] | pd.DataFrame,
     *,
     capital_share: float = 1.0,
 ) -> pd.DataFrame:
@@ -28,8 +28,20 @@ def combine_sleeves(
         .reset_index()
     )
     frame = frame.merge(counts, on=["trading_date", "sleeve"], how="left")
+    if isinstance(weights, pd.DataFrame):
+        if (not isinstance(weights.index, pd.DatetimeIndex) or not weights.index.is_unique
+                or not weights.columns.is_unique or not np.isfinite(weights.to_numpy()).all()
+                or weights.lt(0).any().any()):
+            raise ValueError('Invalid daily factor budgets')
+        budget = weights.rename_axis(index='trading_date', columns='sleeve').stack().rename('budget').reset_index()
+        frame = frame.merge(budget, on=['trading_date', 'sleeve'], how='left', validate='many_to_one')
+        if frame.budget.isna().any():
+            raise ValueError('Missing exact signal-date factor budget; do not fill')
+        allocation = frame.budget.astype(float)
+    else:
+        allocation = frame["sleeve"].map(dict(weights)).fillna(0.0).astype(float)
     frame["weight"] = (
-        frame["sleeve"].map(dict(weights)).fillna(0.0).astype(float)
+        allocation
         * capital_share
         * frame["signal"].astype(float)
         / frame["sleeve_size"].astype(float)

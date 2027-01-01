@@ -764,7 +764,7 @@ def daily_equity(result: Mapping[str, Any]) -> pd.Series:
     return frame["total_value"].astype(float).sort_index()
 
 
-def performance_metrics(equity: pd.Series, *, annualization: int = 252) -> dict[str, float]:
+def performance_metrics(equity: pd.Series, *, annualization: int = 243) -> dict[str, float]:
     returns = equity.pct_change().dropna()
     if returns.empty:
         return {}
@@ -833,7 +833,7 @@ SEGMENTS: Final[tuple[tuple[str, str, str], ...]] = (
 )
 
 
-def segment_metrics(equity: pd.Series, *, annualization: int = 252) -> pd.DataFrame:
+def segment_metrics(equity: pd.Series, *, annualization: int = 243) -> pd.DataFrame:
     """Sharpe and friends for the three research segments plus the full sample."""
 
     equity = equity.dropna().sort_index()

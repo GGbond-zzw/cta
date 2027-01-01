@@ -1,0 +1,41 @@
+{
+  "method": "causal_rolling_inverse_native_single_net_return_volatility",
+  "window": 243,
+  "annualization": 243,
+  "ddof": 1,
+  "weights": {
+    "historical_skewness_252d": 0.1,
+    "xsmom_252_21": 0.1,
+    "our_close_carry_smooth5": 0.1,
+    "volume_burst_vol_reversal_60d": 0.1,
+    "cta_relative_carry": 0.1,
+    "cta_vol_scaled_carry": 0.1,
+    "cta_acceleration": 0.1,
+    "acc_price": 0.1,
+    "acc_vol": 0.1,
+    "liquidation_conflict_factor": 0.1
+  },
+  "daily_weights_file": "results/weights/daily_weights.parquet",
+  "sigma_file": "results/weights/rolling_sigma.parquet",
+  "readiness_file": "results/weights/readiness.parquet",
+  "factor_sources": {
+    "historical_skewness_252d": "results/single_factors/historical_skewness_252d",
+    "xsmom_252_21": "results/single_factors/xsmom_252_21",
+    "our_close_carry_smooth5": "results/single_factors/our_close_carry_smooth5",
+    "volume_burst_vol_reversal_60d": "results/single_factors/volume_burst_vol_reversal_60d",
+    "cta_relative_carry": "results/single_factors/cta_relative_carry",
+    "cta_vol_scaled_carry": "results/single_factors/cta_vol_scaled_carry",
+    "cta_acceleration": "results/single_factors/cta_acceleration",
+    "acc_price": "results/single_factors/acc_price",
+    "acc_vol": "results/single_factors/acc_vol",
+    "liquidation_conflict_factor": "results/single_factors/liquidation_conflict_factor"
+  },
+  "first_ready": "2014-01-08",
+  "initialization": "Equal until all ten complete positive windows",
+  "invalid_after_ready": "Hold entire last valid vector; no return imputation",
+  "timing": "Signal T close, next official execution session, no extra shift",
+  "extra_smoothing": null,
+  "weight_caps": null,
+  "selection_uses_seen_history": true,
+  "factor_dependency_proxy_mismatch_disclosed": true
+}

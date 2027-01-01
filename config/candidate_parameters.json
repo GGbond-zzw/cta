@@ -1,0 +1,67 @@
+{
+  "version": "3.0",
+  "members": {
+    "historical_skewness_252d": {
+      "lookback": 336,
+      "signal_scale": 2.6757318388407483
+    },
+    "xsmom_252_21": {
+      "lookback": 234,
+      "skip": 61,
+      "signal_scale": 1.92103312183698
+    },
+    "our_close_carry_smooth5": {
+      "smoothing_sessions": 5,
+      "signal_scale": 0.06206734757927381
+    },
+    "volume_burst_vol_reversal_60d": {
+      "smoothing_window": 55,
+      "correlation_window": 15,
+      "delta_window": 30,
+      "volatility_mean_window": 55,
+      "signal_scale": 2.40152669668355
+    },
+    "cta_relative_carry": {
+      "v": 20,
+      "smooth_com": 180,
+      "min_days": 15,
+      "scale": 10.145250931237332
+    },
+    "cta_vol_scaled_carry": {
+      "v": 15,
+      "min_days": 30,
+      "scale": 2.555918354536989
+    },
+    "cta_acceleration": {
+      "f": 32,
+      "k": 8,
+      "v": 26,
+      "scale": 4.259930884743091
+    },
+    "acc_price": {
+      "f": 32,
+      "k": 8,
+      "v": 26,
+      "scale": 5.861600963836215
+    },
+    "acc_vol": {
+      "f": 48,
+      "k": 32,
+      "v": 100,
+      "scale": 10.590664618783787
+    },
+    "liquidation_conflict_factor": {
+      "price_window": 10,
+      "vol_window": 40,
+      "event_life": 3,
+      "shock_z": 1.9874202973920212,
+      "price_scale": 0.9141933587361357,
+      "scale": 1.4247098980435973,
+      "volume_window": 10,
+      "volume_scale": 1.337048830700613,
+      "oi_window": 1,
+      "oi_normalization": 120,
+      "oi_scale": 0.6214116135016529
+    }
+  }
+}

@@ -350,6 +350,65 @@ def _stream_minutes(windows, after=None, through=None):
         yield stamp, {c:b for _,c,b in group}
 
 
+def opening_close_mean(frame, periods, count=15):
+    if not periods or count < 1:
+        raise ValueError('Missing official session or invalid minute count')
+    start, end = map(pd.Timestamp, periods[0])
+    expected = pd.date_range(start, end, freq='min')[:count]
+    if len(expected) != count or frame.datetime.duplicated().any():
+        raise ValueError('Incomplete or duplicate opening timestamps')
+    values = frame.set_index('datetime').close.reindex(expected)
+    if not values.map(isfinite).all() or values.le(0).any():
+        raise ValueError('All opening minute closes must be finite and positive')
+    return float(values.mean()), expected[-1]
+
+
+class OpeningMeanExecutor:
+    def __init__(self, prices, tick_sizes=None, slippage_ticks=0):
+        self.prices = prices
+        self.tick_sizes = tick_sizes or {}
+        self.slippage_ticks = float(slippage_ticks)
+        if not isfinite(self.slippage_ticks) or self.slippage_ticks < 0:
+            raise ValueError('Invalid mean-price slippage')
+        self.audit = []
+        self.risk_audit = []
+        self.actual_risk_positions = []
+
+    def execute(self, trading_date, targets, positions, submit, pending_orders=None, target_budgets=None):
+        if pending_orders is not None and list(pending_orders()):
+            raise ValueError('Idealized direct execution cannot carry pending orders')
+        contracts = sorted(set(targets) | set(positions()))
+        quotes = {contract: self.prices(contract, trading_date) for contract in contracts
+                  if targets.get(contract, 0) != positions().get(contract, 0)}
+        for timestamp in sorted({stamp for price, stamp in quotes.values()}):
+            for closing in [True, False]:
+                for contract, (price, stamp) in quotes.items():
+                    if stamp != timestamp:
+                        continue
+                    current = int(positions().get(contract, 0))
+                    target = int(targets.get(contract, 0))
+                    reducing = current != 0 and (target == 0 or current*target < 0 or abs(target) < abs(current))
+                    if closing != reducing:
+                        continue
+                    interim = 0 if current*target < 0 else target
+                    quantity = interim-current
+                    if not quantity:
+                        continue
+                    tick = float(self.tick_sizes.get(contract, 0))
+                    if self.slippage_ticks and (not isfinite(tick) or tick <= 0):
+                        raise ValueError('Missing positive contract tick size: '+contract)
+                    fill_price = price+(1 if quantity > 0 else -1)*tick*self.slippage_ticks
+                    if not isfinite(fill_price) or fill_price <= 0:
+                        raise ValueError('Invalid slipped mean price')
+                    filled = int(submit(contract, quantity, quantity, fill_price, stamp))
+                    if filled != quantity:
+                        raise RuntimeError('Direct-fill target rejected by native account; no synthetic fill permitted')
+                    self.audit.append(dict(trading_date=trading_date, order_book_id=contract,
+                                           price=fill_price, reference_price=price, slippage_ticks=self.slippage_ticks,
+                                           datetime=stamp, filled=filled,
+                                           reason='idealized_first15_close_mean_no_volume_gate'))
+
+
 class OpeningWindowExecutor:
     def __init__(self, provider, policy):
         self.provider = provider

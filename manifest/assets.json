@@ -1,0 +1,50 @@
+{
+  "annual_accounts.zip": {
+    "bytes": 514857112,
+    "sha256": "4b9c080758d5766c5c045be8d9d48589e82837dd5eb49d427ce1133d5c988166"
+  },
+  "calibration.zip": {
+    "bytes": 490279828,
+    "sha256": "b3ba40813982dd120a5e27c492b012d2b0127ee874da99dcee4d06aceb1c629d"
+  },
+  "single-acc_price.zip": {
+    "bytes": 296789513,
+    "sha256": "b88d94e1743350f769ad46e8d699607e15e7ce330dbd415b97126564831ec1f4"
+  },
+  "single-acc_vol.zip": {
+    "bytes": 158209698,
+    "sha256": "70df8d4af78279c753f9a5238d447bb69402c73c7eb16161fb9e29c6dea829dd"
+  },
+  "single-cta_acceleration.zip": {
+    "bytes": 364497239,
+    "sha256": "0deb68668c621b3013bc367c8c459d651d9cab3ed476e8c09387dde2c4b8a797"
+  },
+  "single-cta_relative_carry.zip": {
+    "bytes": 104754755,
+    "sha256": "62c73bd47a2330995b7198e391e4fe7cac7ce9cc7d735880af3e8a6fd0ca1cba"
+  },
+  "single-cta_vol_scaled_carry.zip": {
+    "bytes": 335580636,
+    "sha256": "f83231d7d60b6eed1dd4a18403e27d62a8c77346153d93d75fb292f21d970ca7"
+  },
+  "single-historical_skewness_252d.zip": {
+    "bytes": 138384781,
+    "sha256": "330db6ba334ab38076b7b7a3ea1d5b71749cab8eeaf88034fc013f22beb35434"
+  },
+  "single-liquidation_conflict_factor.zip": {
+    "bytes": 19718955,
+    "sha256": "8b14870c206895b0e92e1408f1adfb7eced2c27ef7e57c3a05cb64226eaa06dc"
+  },
+  "single-our_close_carry_smooth5.zip": {
+    "bytes": 308216473,
+    "sha256": "61622a21750eb26c31218ed00dc364b8f859f60e2f699d9eb6f468b592512fe2"
+  },
+  "single-volume_burst_vol_reversal_60d.zip": {
+    "bytes": 87258748,
+    "sha256": "b84377785b546e05a6b1b75aa219f72da0311a044f117048a9eb9fc1459b8f98"
+  },
+  "single-xsmom_252_21.zip": {
+    "bytes": 330944760,
+    "sha256": "0ce0720f64234cbbd29054bc30ff9cc3c67e958146462160a517052961567dd9"
+  }
+}

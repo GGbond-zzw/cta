@@ -16,7 +16,7 @@ import pandas as pd
 from china_cta.factors.schema import make_factor_table
 
 
-ANNUALIZATION: Final[int] = 252
+ANNUALIZATION: Final[int] = 243
 
 
 class FactorDataUnavailable(RuntimeError):
@@ -258,7 +258,7 @@ def scaled_carry(inputs, params):
     )
     carry = curve.pivot(index="trading_date", columns="instrument", values="carry_ann")
     returns = np.log(close / close.shift(1))
-    volatility = returns.rolling(params["v"]).std() * np.sqrt(252)
+    volatility = returns.rolling(params["v"]).std() * np.sqrt(243)
     return carry.reindex_like(close) / volatility.where(volatility.ne(0))
 
 

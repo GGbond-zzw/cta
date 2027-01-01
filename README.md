@@ -1,44 +1,55 @@
-# V2.1 · 商品期货十因子等权 CTA · 10% 目标波动率
+# 中国商品期货 CTA · V3.0
 
-[彩色策略报告](docs/衍生品量化投资策略报告_商品期货十因子等权CTA策略_10%25波动目标_彩色图表版.docx) · [因子公式与参数](china_cta/factors/qualified/README.md) · [完整回测](results/) · [南华对照](results/benchmark/validated/) · [复算输入](docs/DATA.md)
+十因子日频信号，按过去 **243 个交易日**的单因子净收益波动率倒数分配预算。风险模型采用 Ledoit–Wolf 收缩相关矩阵，组合目标年化波动率为 10%。收益、风险和校准均按每年 243 个交易日计算。
 
-2013-01-04 至 2026-10-21，共 3,348 个交易日。2013—2023 年单轮开发，2024 年起为已见测试期。每年以 5,000 万元重置，累计净损益 161,011,610.25 元。时间加权指标剔除年度现金流。
+![策略与南华商品综合指数的净值及回撤](docs/charts/nav.png)
 
-|区间|年化收益|年化波动|零利率夏普|最大回撤|
+|区间|时间加权年化收益|年化波动|零利率夏普|最大回撤|
 |---|---:|---:|---:|---:|
-|全周期|23.26%|10.70%|2.01|10.22%|
-|2024 年起|18.36%|11.36%|1.54|7.16%|
+|2013-01-04 至 2026-10-21|24.47%|10.43%|2.152|12.36%|
+|2024 年起至截止日|21.18%|11.17%|1.776|7.01%|
 
-![策略与南华](docs/charts/nav.png)
-![全周期回撤](docs/charts/drawdown.png)
-![年度收益](docs/charts/annual.png)
+3,348 个交易日，年度起始资金 5,000 万元，累计实际净损益 177,745,005.09 元。剔除年度重置资金流后连乘每日收益，得到表内时间加权指标。最大回撤连续跨年计算，2014-09-22 至 2015-01-14 从峰值回撤 12.36%，2015-07-03 恢复。2013—2023 用于开发，2024 年起已在研究中查看，窗口选择也参考了历史表现。回测不能保证未来收益。
 
-## 核对报告数据
+[策略与参数](docs/strategy.md) · [账户报告](docs/account.html) · [南华基准报告](docs/benchmark.html) · [逐年绩效](results/diagnostics/annual_summary.csv) · [完整结果附件](https://github.com/GGbond-zzw/cta/releases/tag/v3.0)
 
-使用 Python 3.11，在仓库根目录运行。历史结果检查不需要登录米筐。
+请将 HTML 下载到本地打开。年度最大回撤和全周期连续回撤口径不同，逐年结果中的最大年内回撤为 9.36%。
 
-~~~text
-python -m pip install -e ".[test]"
-python scripts/80_diagnosis.py
+## 离线复核
+
+在仓库根目录使用 Python 3.11。下面的复核不需要米筐连接。仓库含冻结信号、每日预算、十列单因子净收益、组合账户、风险诊断和基准统计。
+
+```shell
+python -m pip install -r requirements.txt
+python scripts/80_verify.py
 python -m pytest tests -q
-~~~
+```
 
-[运行流程](docs/PIPELINE.md) · [版本说明](RELEASE_NOTES.md) · [文件指纹](manifest/SHA256SUMS.txt)
+### 账户明细
 
-## 交付目录
+从同一版本 Release 下载 12 个 ZIP 到仓库外的目录，先运行下列命令。校验通过后直接解压至仓库根目录。各包包含互不重叠的 results 子目录。单因子包按因子英文 ID 命名，可按需提取。解压后再运行离线复核会逐一核对已解压的单因子净收益。
 
-[策略设计](docs/STRATEGY.md) · [因子公式与参数](docs/FACTORS.md) · [交易规则](docs/BACKTEST.md) · [数据处理](docs/DATA.md) · [运行说明](docs/PIPELINE.md)
+```shell
+python scripts/80_verify.py --assets ../downloads
+python scripts/60_weights.py --assets ../downloads --output runs/weights
+```
 
-| 路径 | 用途 |
-|---|---|
-| china_cta/portfolio | 现金槽位、权重与净敞口 |
-| china_cta/risk | 波动率估计和杠杆修正 |
-| results/signals | 正式组合信号、槽位状态 |
-| results/calibration | 2012 年起的预热及校准、最终杠杆 |
-| results/account | 日账本、成交、持仓、年度统计、特殊成交 |
-| results/annual_accounts | 2013—2026 年逐年撮合与风险明细 |
-| results/benchmark | initial 初版和 validated 核验版 |
-| results/diagnostics | 逐合约损益、过期曲线和方向诊断 |
-| results/validation | 协议快照、校验记录及来源信息 |
+- annual_accounts.zip 包含 2013—2026 逐年组合账本和分钟执行审计。
+- calibration.zip 包含 2012 预热至 2026 的校准账户。
+- single-*.zip 包含十个固定 1 倍单因子的信号、持仓、成交、日收益与年度账本。为去除本机路径，附件重新编码了 Parquet，移除了旧运行控制与历史校验元数据。以 manifest/assets.json 为准。
 
-原始回测产物保留历史来源路径以便核验，查找新位置请用 [路径对应表](manifest/result_paths.json)。正式版本入口使用 config/latest_strategy.json。不要将私有输入目录提交到仓库。
+## 从行情重建
+
+需要另行提供有权限使用的行情快照、期货 bundle、分钟数据和南华基准。仓库未分发供应商原始数据和账号配置。[输入说明](docs/data.md) 列出具体要求。以下命令在空白的 runs 子目录生成结果，使用冻结的单因子收益计算的每日预算，不执行参数搜索。
+
+```shell
+python scripts/10_prepare_data.py --inputs ../inputs --stage-benchmark
+python scripts/70_native_backtest.py --inputs ../inputs --candidate-parameters config/candidate_parameters.json --prepare-signals-only --output runs/signals
+python scripts/80_verify.py --rebuilt runs/signals
+python scripts/70_native_backtest.py --inputs ../inputs --candidate-parameters config/candidate_parameters.json --portfolio-signal-source runs/signals --factor-weights config/factor_weights.json --risk-variant guarded_lw_final_down3 --research-realized-target-cap40 --workers 4 --output runs/account
+python scripts/80_verify.py --replay runs/account
+```
+
+若已从十个压缩包复算预算，可将最后一个账户命令中的 config/factor_weights.json 替换成 runs/weights/factor_weights.json。未下载附件时也可省略 60_weights.py 的 --assets 参数，直接从仓库内的日收益重建。
+
+最后一个账户命令会先独立运行校准，再运行正式组合及报告。每次使用新的输出目录。单独运行引擎而省略上述策略开关不能复现本版本。

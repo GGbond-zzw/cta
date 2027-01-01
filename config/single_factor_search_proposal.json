@@ -1,0 +1,380 @@
+{
+  "factors": {
+    "historical_skewness_252d": {
+      "ranges": {
+        "lookback": {
+          "type": "int",
+          "low": 63,
+          "high": 504,
+          "step": 21
+        },
+        "signal_scale": {
+          "type": "float",
+          "low": 0.25,
+          "high": 5.0,
+          "log": true
+        }
+      }
+    },
+    "xsmom_252_21": {
+      "ranges": {
+        "lookback": {
+          "type": "int",
+          "low": 126,
+          "high": 504,
+          "step": 6
+        },
+        "skip": {
+          "type": "int",
+          "low": 0,
+          "high": 63,
+          "step": 1
+        },
+        "signal_scale": {
+          "type": "float",
+          "low": 0.1,
+          "high": 2.0,
+          "log": true
+        }
+      }
+    },
+    "our_close_carry_smooth5": {
+      "ranges": {
+        "smoothing_sessions": {
+          "type": "int",
+          "low": 1,
+          "high": 20,
+          "step": 1
+        },
+        "signal_scale": {
+          "type": "float",
+          "low": 0.01,
+          "high": 0.5,
+          "log": true
+        }
+      }
+    },
+    "volume_burst_vol_reversal_60d": {
+      "ranges": {
+        "smoothing_window": {
+          "type": "int",
+          "low": 20,
+          "high": 120,
+          "step": 5
+        },
+        "correlation_window": {
+          "type": "int",
+          "low": 10,
+          "high": 60,
+          "step": 5
+        },
+        "delta_window": {
+          "type": "int",
+          "low": 5,
+          "high": 40,
+          "step": 5
+        },
+        "volatility_mean_window": {
+          "type": "int",
+          "low": 20,
+          "high": 120,
+          "step": 5
+        },
+        "signal_scale": {
+          "type": "float",
+          "low": 0.03,
+          "high": 3.0,
+          "log": true
+        }
+      }
+    },
+    "cta_relative_carry": {
+      "ranges": {
+        "v": {
+          "type": "categorical",
+          "choices": [
+            10,
+            15,
+            20,
+            30,
+            40
+          ]
+        },
+        "smooth_com": {
+          "type": "categorical",
+          "choices": [
+            45,
+            68,
+            90,
+            135,
+            180,
+            270
+          ]
+        },
+        "min_days": {
+          "type": "categorical",
+          "choices": [
+            10,
+            15,
+            22,
+            30,
+            45,
+            60
+          ]
+        },
+        "scale": {
+          "type": "float",
+          "low": 0.5,
+          "high": 12.0,
+          "log": true
+        }
+      }
+    },
+    "cta_vol_scaled_carry": {
+      "ranges": {
+        "v": {
+          "type": "categorical",
+          "choices": [
+            10,
+            15,
+            20,
+            30,
+            40
+          ]
+        },
+        "min_days": {
+          "type": "categorical",
+          "choices": [
+            15,
+            22,
+            30,
+            45,
+            60
+          ]
+        },
+        "scale": {
+          "type": "float",
+          "low": 0.5,
+          "high": 8.0,
+          "log": true
+        }
+      }
+    },
+    "cta_acceleration": {
+      "ranges": {
+        "f": {
+          "type": "categorical",
+          "choices": [
+            8,
+            12,
+            16,
+            24,
+            32,
+            48
+          ]
+        },
+        "k": {
+          "type": "categorical",
+          "choices": [
+            4,
+            8,
+            12,
+            16,
+            24,
+            32
+          ]
+        },
+        "v": {
+          "type": "categorical",
+          "choices": [
+            18,
+            26,
+            35,
+            52,
+            70
+          ]
+        },
+        "scale": {
+          "type": "float",
+          "low": 0.5,
+          "high": 8.0,
+          "log": true
+        }
+      }
+    },
+    "acc_price": {
+      "ranges": {
+        "f": {
+          "type": "categorical",
+          "choices": [
+            8,
+            12,
+            16,
+            24,
+            32,
+            48
+          ]
+        },
+        "k": {
+          "type": "categorical",
+          "choices": [
+            4,
+            8,
+            12,
+            16,
+            24,
+            32
+          ]
+        },
+        "v": {
+          "type": "categorical",
+          "choices": [
+            18,
+            26,
+            35,
+            52,
+            70
+          ]
+        },
+        "scale": {
+          "type": "float",
+          "low": 0.5,
+          "high": 8.0,
+          "log": true
+        }
+      }
+    },
+    "acc_vol": {
+      "ranges": {
+        "f": {
+          "type": "categorical",
+          "choices": [
+            8,
+            12,
+            16,
+            24,
+            32,
+            48
+          ]
+        },
+        "k": {
+          "type": "categorical",
+          "choices": [
+            8,
+            12,
+            16,
+            24,
+            32,
+            48
+          ]
+        },
+        "v": {
+          "type": "categorical",
+          "choices": [
+            18,
+            26,
+            35,
+            52,
+            70,
+            100
+          ]
+        },
+        "scale": {
+          "type": "float",
+          "low": 0.5,
+          "high": 12.0,
+          "log": true
+        }
+      }
+    },
+    "liquidation_conflict_factor": {
+      "ranges": {
+        "price_window": {
+          "type": "categorical",
+          "choices": [
+            1,
+            2,
+            3,
+            5,
+            10,
+            15,
+            20
+          ]
+        },
+        "vol_window": {
+          "type": "categorical",
+          "choices": [
+            15,
+            26,
+            40,
+            60
+          ]
+        },
+        "event_life": {
+          "type": "categorical",
+          "choices": [
+            1,
+            3,
+            5,
+            10
+          ]
+        },
+        "shock_z": {
+          "type": "float",
+          "low": 1.5,
+          "high": 3.0
+        },
+        "price_scale": {
+          "type": "float",
+          "low": 0.5,
+          "high": 3.0
+        },
+        "scale": {
+          "type": "float",
+          "low": 0.5,
+          "high": 2.0,
+          "log": true
+        },
+        "volume_window": {
+          "type": "categorical",
+          "choices": [
+            5,
+            10,
+            20,
+            40
+          ]
+        },
+        "volume_scale": {
+          "type": "float",
+          "low": 1.0,
+          "high": 3.0
+        },
+        "oi_window": {
+          "type": "categorical",
+          "choices": [
+            1,
+            2,
+            3,
+            5,
+            10,
+            20
+          ]
+        },
+        "oi_normalization": {
+          "type": "categorical",
+          "choices": [
+            40,
+            60,
+            120,
+            180
+          ]
+        },
+        "oi_scale": {
+          "type": "float",
+          "low": 0.5,
+          "high": 4.0
+        }
+      }
+    }
+  }
+}
